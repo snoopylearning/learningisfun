@@ -1,0 +1,1869 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Longman Elect Unit 4 — Grammar Arcade</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #eef3fa;
+      --border: #d7e1ee;
+      --text: #1e293b;
+      --muted: #52627a;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-light: #dbeafe;
+      --success: #16a34a;
+      --success-light: #dcfce7;
+      --danger: #dc2626;
+      --danger-light: #fee2e2;
+      --warning: #d97706;
+      --warning-light: #fef3c7;
+      --team-a: #2563eb;
+      --team-a-bg: #eff6ff;
+      --team-b: #e11d48;
+      --team-b-bg: #fff1f2;
+      --team-c: #059669;
+      --team-c-bg: #ecfdf5;
+      --team-d: #d97706;
+      --team-d-bg: #fffbeb;
+      --radius: 18px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", "PingFang HK", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100%;
+    }
+
+    .app {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Header & Controls */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(18px, 2.5vw, 24px);
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      min-height: 44px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 2px solid var(--border);
+    }
+
+    .btn:hover {
+      background: #e2eaf6;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+      border-color: var(--success);
+    }
+
+    .btn-warning {
+      background: var(--warning);
+      color: #fff;
+      border-color: var(--warning);
+    }
+
+    /* Scoreboard */
+    .scoreboard-wrap {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .scoreboard-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .team-count-group {
+      display: inline-flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .chip-btn {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      background: var(--surface-soft);
+      color: var(--muted);
+      border: 1.5px solid var(--border);
+      min-height: 30px;
+    }
+
+    .chip-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .teams-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+    }
+
+    .team-card {
+      border-radius: 14px;
+      padding: 10px 14px;
+      border: 2.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.15s ease;
+    }
+
+    .team-card.active-turn {
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.22);
+      transform: translateY(-1px);
+    }
+
+    .team-card[data-team="0"] { background: var(--team-a-bg); border-color: #bfdbfe; }
+    .team-card[data-team="0"].active-turn { border-color: var(--team-a); }
+    .team-card[data-team="1"] { background: var(--team-b-bg); border-color: #fecdd3; }
+    .team-card[data-team="1"].active-turn { border-color: var(--team-b); }
+    .team-card[data-team="2"] { background: var(--team-c-bg); border-color: #a7f3d0; }
+    .team-card[data-team="2"].active-turn { border-color: var(--team-c); }
+    .team-card[data-team="3"] { background: var(--team-d-bg); border-color: #fde68a; }
+    .team-card[data-team="3"].active-turn { border-color: var(--team-d); }
+
+    .team-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .team-name {
+      font-size: 15px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .turn-pill {
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #1e293b;
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .team-score {
+      font-size: 26px;
+      font-weight: 900;
+      line-height: 1.1;
+    }
+
+    .team-controls {
+      display: flex;
+      gap: 6px;
+    }
+
+    .score-adj {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      font-size: 20px;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1.5px solid rgba(15, 23, 42, 0.15);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+    }
+
+    .score-adj:hover {
+      background: #fff;
+    }
+
+    /* Mode Tabs */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .mode-tab {
+      padding: 14px 12px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      font-size: clamp(14px, 2vw, 17px);
+      font-weight: 800;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+      min-height: 54px;
+    }
+
+    .mode-tab.active {
+      background: linear-gradient(135deg, #2563eb, #3b82f6);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
+    }
+
+    /* Main Panel */
+    .panel {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: clamp(16px, 3vw, 28px);
+      box-shadow: var(--shadow);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Quiz Mode */
+    .quiz-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .badge-warn {
+      background: var(--warning-light);
+      color: #92400e;
+    }
+
+    .progress-bar-bg {
+      flex: 1;
+      min-width: 140px;
+      height: 12px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #2563eb, #10b981);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .clue-stage {
+      background: var(--surface-soft);
+      border: 2px dashed #bdd0ea;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .clue-cards {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .clue-item {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 18px;
+      min-width: 140px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.05);
+    }
+
+    .clue-emoji {
+      font-size: 36px;
+      line-height: 1.1;
+    }
+
+    .clue-label {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .clue-status {
+      font-size: 14px;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .status-yes { background: var(--success-light); color: var(--success); }
+    .status-no { background: var(--danger-light); color: var(--danger); }
+    .status-ask { background: var(--warning-light); color: var(--warning); }
+
+    .question-prompt {
+      font-size: clamp(20px, 2.8vw, 28px);
+      font-weight: 800;
+      color: var(--text);
+      margin: 8px 0 4px;
+      line-height: 1.4;
+    }
+
+    .question-sub {
+      font-size: 15px;
+      color: var(--muted);
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .error-highlight {
+      display: inline-block;
+      background: #fee2e2;
+      color: #b91c1c;
+      padding: 2px 10px;
+      border-radius: 8px;
+      border: 2px dashed #ef4444;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .option-btn {
+      background: var(--surface);
+      border: 2.5px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      min-height: 68px;
+      text-align: left;
+      font-size: clamp(16px, 2vw, 20px);
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #f8fbff;
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-letter {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--surface-soft);
+      color: var(--primary-dark);
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-size: 16px;
+    }
+
+    .option-btn.correct {
+      background: var(--success-light);
+      border-color: var(--success);
+      color: #14532d;
+    }
+
+    .option-btn.correct .option-letter {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .option-btn.wrong {
+      background: var(--danger-light);
+      border-color: var(--danger);
+      color: #7f1d1d;
+    }
+
+    .option-btn.wrong .option-letter {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .feedback-box {
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-weight: 700;
+    }
+
+    .feedback-box.ok {
+      background: var(--success-light);
+      border: 2px solid #86efac;
+      color: #14532d;
+    }
+
+    .feedback-box.bad {
+      background: var(--danger-light);
+      border: 2px solid #fca5a5;
+      color: #7f1d1d;
+    }
+
+    .feedback-text {
+      flex: 1;
+      min-width: 220px;
+      font-size: 16px;
+    }
+
+    .feedback-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Tic-Tac-Toe Mode */
+    .ttt-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .ttt-turn-banner {
+      font-size: 18px;
+      font-weight: 800;
+      padding: 8px 16px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border: 2px solid var(--border);
+    }
+
+    .ttt-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .ttt-cell {
+      aspect-ratio: 4 / 3;
+      min-height: 108px;
+      border-radius: 18px;
+      background: var(--surface-soft);
+      border: 3px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px;
+      font-weight: 800;
+      color: var(--text);
+      position: relative;
+    }
+
+    .ttt-cell:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #e8f0fe;
+    }
+
+    .ttt-cell-num {
+      position: absolute;
+      top: 8px;
+      left: 10px;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 800;
+    }
+
+    .ttt-cell-emoji {
+      font-size: clamp(26px, 4vw, 36px);
+    }
+
+    .ttt-cell-tag {
+      font-size: 13px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--border);
+    }
+
+    .ttt-cell.claimed-O {
+      background: var(--team-a-bg);
+      border-color: var(--team-a);
+      color: var(--team-a);
+    }
+
+    .ttt-cell.claimed-X {
+      background: var(--team-b-bg);
+      border-color: var(--team-b);
+      color: var(--team-b);
+    }
+
+    .ttt-mark {
+      font-size: clamp(44px, 7vw, 64px);
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .ttt-win-cell {
+      box-shadow: 0 0 0 4px #facc15;
+      transform: scale(1.02);
+    }
+
+    /* Spinner Mode */
+    .spinner-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .slots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .slot-card {
+      background: var(--surface-soft);
+      border: 2.5px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      text-align: center;
+      min-height: 170px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.15s ease;
+    }
+
+    .slot-card.spinning {
+      animation: wobble 0.25s infinite alternate;
+      border-color: var(--primary);
+    }
+
+    @keyframes wobble {
+      from { transform: translateY(-2px); }
+      to { transform: translateY(2px); }
+    }
+
+    .slot-title {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    .slot-main {
+      font-size: clamp(20px, 2.5vw, 24px);
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .slot-sub {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .timer-pill {
+      font-size: 20px;
+      font-weight: 900;
+      padding: 8px 16px;
+      border-radius: 12px;
+      background: var(--warning-light);
+      color: #92400e;
+      border: 2px solid #fcd34d;
+      min-width: 96px;
+      text-align: center;
+    }
+
+    .sample-box {
+      background: #f0fdf4;
+      border: 2px solid #86efac;
+      border-radius: 14px;
+      padding: 16px;
+      font-size: 18px;
+      font-weight: 700;
+      color: #14532d;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal {
+      background: var(--surface);
+      border-radius: 22px;
+      max-width: 720px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: 0 24px 48px rgba(15, 23, 42, 0.28);
+      border: 2px solid var(--border);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .modal-head h2 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .cheat-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .cheat-card {
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      background: var(--surface-soft);
+    }
+
+    .cheat-card h3 {
+      margin: 0 0 6px;
+      font-size: 18px;
+      color: var(--primary-dark);
+    }
+
+    .cheat-card p {
+      margin: 4px 0;
+      font-size: 15px;
+    }
+
+    .summary-box {
+      text-align: center;
+      padding: 24px 12px;
+    }
+
+    .summary-box h2 {
+      font-size: 28px;
+      margin: 8px 0;
+    }
+
+    @media (max-width: 640px) {
+      .mode-tabs {
+        grid-template-columns: 1fr;
+      }
+      .ttt-cell {
+        min-height: 88px;
+      }
+      .app {
+        padding: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">U4</div>
+        <div>
+          <h1>Longman Elect Unit 4 — Grammar Arcade</h1>
+          <p>either ... or &nbsp;•&nbsp; neither ... nor &nbsp;•&nbsp; Shall we ...?</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="btn" id="btnCheat" type="button">📖 文法小錦囊</button>
+        <button class="btn" id="btnSound" type="button">🔊 音效：開</button>
+        <button class="btn" id="btnResetScores" type="button">🔄 重設分數</button>
+      </div>
+    </header>
+
+    <!-- Classroom Scoreboard -->
+    <section class="scoreboard-wrap" aria-label="小組計分板">
+      <div class="scoreboard-header">
+        <span>🏆 課室小組計分板（點擊小組切換當前作答組別，或按 ＋／－ 手動加減分）</span>
+        <div class="team-count-group">
+          <span>組別數：</span>
+          <button class="chip-btn active" data-teams="2" type="button">2 組</button>
+          <button class="chip-btn" data-teams="3" type="button">3 組</button>
+          <button class="chip-btn" data-teams="4" type="button">4 組</button>
+        </div>
+      </div>
+      <div class="teams-grid" id="teamsGrid"></div>
+    </section>
+
+    <!-- Game Mode Tabs -->
+    <nav class="mode-tabs" aria-label="遊戲模式">
+      <button class="mode-tab active" data-mode="quiz" type="button">🎯 情境挑戰賽 (15題)</button>
+      <button class="mode-tab" data-mode="ttt" type="button">⭕❌ 句型過三關</button>
+      <button class="mode-tab" data-mode="spinner" type="button">🎲 說話大轉盤</button>
+    </nav>
+
+    <!-- MODE 1: QUIZ -->
+    <main class="panel" id="panel-quiz">
+      <div id="quizActiveView">
+        <div class="quiz-meta">
+          <span class="badge" id="quizTypeBadge">情境選擇題</span>
+          <span style="font-weight:800; color:var(--muted);" id="quizCounter">Question 1 / 15</span>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="quizProgress"></div>
+          </div>
+          <button class="btn" id="btnSpeakPrompt" type="button" title="朗讀題目">🔊 朗讀</button>
+        </div>
+
+        <div class="clue-stage">
+          <div class="clue-cards" id="quizClues"></div>
+          <div class="question-prompt" id="quizPrompt"></div>
+          <p class="question-sub" id="quizSub"></p>
+        </div>
+
+        <div class="options-grid" id="quizOptions"></div>
+
+        <div class="feedback-box hidden" id="quizFeedback">
+          <div class="feedback-text" id="quizFeedbackText"></div>
+          <div class="feedback-actions">
+            <button class="btn" id="btnSpeakAnswer" type="button">🔊 讀出正確句子</button>
+            <button class="btn btn-primary" id="btnNextQuestion" type="button">下一題 ➜</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="summary-box hidden" id="quizSummary">
+        <div style="font-size:56px;">🎉</div>
+        <h2>全部 15 題挑戰完成！</h2>
+        <p id="quizSummaryText" style="font-size:18px; color:var(--muted); font-weight:700;"></p>
+        <div style="margin-top:18px; display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+          <button class="btn btn-primary" id="btnRestartQuiz" type="button">🔁 再玩一次（隨機洗牌）</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- MODE 2: TIC-TAC-TOE -->
+    <main class="panel hidden" id="panel-ttt">
+      <div class="ttt-header">
+        <div class="ttt-turn-banner" id="tttTurnBanner">現在輪到：Team O (藍組)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-primary" id="btnTttNew" type="button">🔄 開新九宮格</button>
+        </div>
+      </div>
+      <div class="ttt-grid" id="tttGrid"></div>
+      <p style="text-align:center; color:var(--muted); font-weight:700; margin-top:14px; font-size:14px;">
+        玩法：藍組 (O) 與 紅組 (X) 輪流點選方格並答對文法題即可佔領該格，先連成一線即勝出（額外 +5 分）！
+      </p>
+    </main>
+
+    <!-- MODE 3: SPEAKING SPINNER -->
+    <main class="panel hidden" id="panel-spinner">
+      <div class="spinner-controls">
+        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+          <button class="btn btn-primary" id="btnSpin" type="button" style="font-size:18px; padding:12px 22px;">🎲 轉動題目！Spin!</button>
+          <button class="btn btn-warning" id="btnTimerStart" type="button">⏱️ 開始 20 秒計時</button>
+          <div class="timer-pill" id="timerDisplay">20s</div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn" id="btnToggleSample" type="button">💡 顯示參考例句</button>
+        </div>
+      </div>
+
+      <div class="slots-grid">
+        <div class="slot-card" id="slotSituation">
+          <div class="slot-title">1. Situation 情境</div>
+          <div class="slot-main" id="slotSitMain">☀️ Sunny Sunday</div>
+          <div class="slot-sub" id="slotSitSub">It's a sunny Sunday!</div>
+        </div>
+        <div class="slot-card" id="slotOptions">
+          <div class="slot-title">2. Activities & Mood 活動與心情</div>
+          <div class="slot-main" id="slotOptMain">🏊 ✔ &nbsp;/&nbsp; 🚴 ✔</div>
+          <div class="slot-sub" id="slotOptSub">go swimming / go cycling</div>
+        </div>
+        <div class="slot-card" id="slotGrammar">
+          <div class="slot-title">3. Target Grammar 指定句型</div>
+          <div class="slot-main" id="slotGramMain">either ... or</div>
+          <div class="slot-sub" id="slotGramSub">請口頭說出完整句子！</div>
+        </div>
+      </div>
+
+      <div class="sample-box hidden" id="sampleBox">
+        <span id="sampleText"></span>
+        <button class="btn btn-success" id="btnSpeakSample" type="button">🔊 示範朗讀</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- Grammar Cheat Sheet Modal -->
+  <div class="modal-backdrop hidden" id="cheatModal" role="dialog" aria-modal="true" aria-labelledby="cheatTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="cheatTitle">📖 Unit 4 文法小錦囊</h2>
+        <button class="btn" id="btnCloseCheat" type="button">✕ 關閉</button>
+      </div>
+      <div class="cheat-grid">
+        <div class="cheat-card">
+          <h3>1. Shall we ...?（提出建議）</h3>
+          <p><strong>句式：</strong><code>Shall we + 原形動詞 (base verb) ...?</code>（意思與 <em>Let's ...</em> 相同）</p>
+          <p>✅ <em><strong>Shall we go</strong> to the country park?</em></p>
+          <p>❌ <em>Shall we <s>going</s> / <s>to go</s> to the country park?</em></p>
+        </div>
+        <div class="cheat-card">
+          <h3>2. either ... or ...（二選一／兩項皆可）</h3>
+          <p><strong>用法：</strong>連接兩個正面選擇（其中一個，或兩者選其一）。</p>
+          <p>✅ <em>We can <strong>either</strong> fly a kite <strong>or</strong> go hiking.</em></p>
+          <p>✅ <em>You can eat <strong>either</strong> pizza <strong>or</strong> pasta.</em></p>
+        </div>
+        <div class="cheat-card">
+          <h3>3. neither ... nor ...（兩者都不）</h3>
+          <p><strong>用法：</strong>連接兩個否定概念，表示「兩樣都不」。<strong>注意配對字是 nor，不是 or！</strong></p>
+          <p>✅ <em>I like <strong>neither</strong> snakes <strong>nor</strong> spiders.</em></p>
+          <p>✅ <em>Tom can <strong>neither</strong> swim <strong>nor</strong> ride a bicycle.</em></p>
+          <p>❌ <em>I <s>don't</s> like <strong>neither</strong> snakes <s>or</s> spiders.</em>（不可雙重否定，亦不可用 or）</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tic-Tac-Toe Challenge Modal -->
+  <div class="modal-backdrop hidden" id="tttModal" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="tttModalTitle">方格挑戰</h2>
+        <button class="btn" id="btnCloseTttModal" type="button">✕ 取消</button>
+      </div>
+      <div class="clue-stage" style="margin-bottom:14px;">
+        <div class="clue-cards" id="tttModalClues"></div>
+        <div class="question-prompt" id="tttModalPrompt" style="font-size:22px;"></div>
+        <p class="question-sub" id="tttModalSub"></p>
+      </div>
+      <div class="options-grid" id="tttModalOptions" style="grid-template-columns: 1fr;"></div>
+      <div class="feedback-box hidden" id="tttModalFeedback">
+        <div class="feedback-text" id="tttModalFeedbackText"></div>
+        <button class="btn btn-primary" id="btnTttContinue" type="button">繼續遊戲</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      // ---------- Sound Effects (Web Audio API, 100% offline) ----------
+      let soundOn = true;
+      let audioCtx = null;
+
+      function getAudio() {
+        if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        return audioCtx;
+      }
+
+      function playTone(freqs, durations, type = "sine") {
+        if (!soundOn) return;
+        const ctx = getAudio();
+        if (!ctx) return;
+        if (ctx.state === "suspended") ctx.resume();
+        let start = ctx.currentTime;
+        freqs.forEach((f, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(f, start);
+          gain.gain.setValueAtTime(0.14, start);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + durations[idx]);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(start);
+          osc.stop(start + durations[idx]);
+          start += durations[idx] * 0.85;
+        });
+      }
+
+      const sfx = {
+        correct: () => playTone([523.25, 659.25, 783.99], [0.1, 0.1, 0.22], "triangle"),
+        wrong: () => playTone([240, 185], [0.15, 0.25], "sawtooth"),
+        win: () => playTone([523.25, 659.25, 783.99, 1046.5], [0.12, 0.12, 0.12, 0.35], "triangle"),
+        click: () => playTone([440], [0.05], "sine")
+      };
+
+      function speakText(text) {
+        if (!("speechSynthesis" in window)) return;
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = "en-GB";
+        utter.rate = 0.92;
+        window.speechSynthesis.speak(utter);
+      }
+
+      // ---------- Teams & Scoreboard ----------
+      const teamTemplates = [
+        { name: "Team A (藍組)", short: "Blue", score: 0 },
+        { name: "Team B (紅組)", short: "Red", score: 0 },
+        { name: "Team C (綠組)", short: "Green", score: 0 },
+        { name: "Team D (黃組)", short: "Amber", score: 0 }
+      ];
+      let teamCount = 2;
+      let activeTeam = 0;
+
+      const teamsGrid = document.getElementById("teamsGrid");
+
+      function renderTeams() {
+        teamsGrid.innerHTML = "";
+        for (let i = 0; i < teamCount; i++) {
+          const t = teamTemplates[i];
+          const card = document.createElement("div");
+          card.className = "team-card" + (i === activeTeam ? " active-turn" : "");
+          card.dataset.team = i;
+          card.innerHTML = `
+            <div class="team-info">
+              <div class="team-name">
+                <span>${t.name}</span>
+                ${i === activeTeam ? '<span class="turn-pill">作答中</span>' : ""}
+              </div>
+              <div class="team-score">${t.score}</div>
+            </div>
+            <div class="team-controls">
+              <button class="score-adj" data-act="minus" data-idx="${i}" type="button" aria-label="減一分">－</button>
+              <button class="score-adj" data-act="plus" data-idx="${i}" type="button" aria-label="加一分">＋</button>
+            </div>
+          `;
+          card.addEventListener("click", (e) => {
+            const adj = e.target.closest(".score-adj");
+            if (adj) {
+              const idx = Number(adj.dataset.idx);
+              if (adj.dataset.act === "plus") teamTemplates[idx].score += 1;
+              else teamTemplates[idx].score = Math.max(0, teamTemplates[idx].score - 1);
+              sfx.click();
+              renderTeams();
+              return;
+            }
+            activeTeam = i;
+            sfx.click();
+            renderTeams();
+          });
+          teamsGrid.appendChild(card);
+        }
+      }
+
+      function addScoreToActive(pts) {
+        teamTemplates[activeTeam].score += pts;
+        renderTeams();
+      }
+
+      function rotateTeam() {
+        activeTeam = (activeTeam + 1) % teamCount;
+        renderTeams();
+      }
+
+      document.querySelectorAll(".chip-btn[data-teams]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          teamCount = Number(btn.dataset.teams);
+          if (activeTeam >= teamCount) activeTeam = 0;
+          document.querySelectorAll(".chip-btn[data-teams]").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderTeams();
+        });
+      });
+
+      document.getElementById("btnResetScores").addEventListener("click", () => {
+        teamTemplates.forEach((t) => (t.score = 0));
+        activeTeam = 0;
+        sfx.click();
+        renderTeams();
+      });
+
+      document.getElementById("btnSound").addEventListener("click", (e) => {
+        soundOn = !soundOn;
+        e.currentTarget.textContent = soundOn ? "🔊 音效：開" : "🔇 音效：關";
+        if (soundOn) sfx.click();
+      });
+
+      // ---------- Question Bank (Unit 4: either...or, neither...nor, Shall we...?) ----------
+      const questionBank = [
+        {
+          type: "情境選擇題",
+          clues: [
+            { emoji: "🍕", label: "eat pizza", status: "✔ 可選", cls: "status-yes" },
+            { emoji: "🍝", label: "eat pasta", status: "✔ 可選", cls: "status-yes" }
+          ],
+          prompt: "It is lunchtime! What can we eat?",
+          sub: "根據圖示（兩項皆可二選一），選出最正確的句子：",
+          options: [
+            "We can either eat pizza or eat pasta.",
+            "We can neither eat pizza nor eat pasta.",
+            "We can either eat pizza nor eat pasta.",
+            "We don't eat either pizza or pasta."
+          ],
+          correct: 0,
+          speak: "We can either eat pizza or eat pasta.",
+          explain: "兩個都可以選時，用 either ... or ...。"
+        },
+        {
+          type: "情境選擇題",
+          clues: [
+            { emoji: "🏊", label: "swim", status: "✘ 不會", cls: "status-no" },
+            { emoji: "🚴", label: "ride a bike", status: "✘ 不會", cls: "status-no" }
+          ],
+          prompt: "What about Cindy's sports skills?",
+          sub: "根據圖示（兩項都不會），選出最正確的句子：",
+          options: [
+            "Cindy can neither swim or ride a bike.",
+            "Cindy can't neither swim nor ride a bike.",
+            "Cindy can neither swim nor ride a bike.",
+            "Cindy can either swim nor ride a bike."
+          ],
+          correct: 2,
+          speak: "Cindy can neither swim nor ride a bike.",
+          explain: "「兩者都不」用 neither ... nor ...，且不可再加 can't（避免雙重否定）。"
+        },
+        {
+          type: "提出建議",
+          clues: [
+            { emoji: "🌳", label: "country park", status: "? 建議", cls: "status-ask" }
+          ],
+          prompt: "It's a holiday tomorrow. ______ to the country park?",
+          sub: "選出正確的動詞形式完成建議：",
+          options: [
+            "Shall we going",
+            "Shall we go",
+            "Shall we to go",
+            "Shall we goes"
+          ],
+          correct: 1,
+          speak: "Shall we go to the country park?",
+          explain: "Shall we 後面必須接「原形動詞」go。"
+        },
+        {
+          type: "捉錯處！Spot the Mistake",
+          isError: true,
+          clues: [
+            { emoji: "🔍", label: "Find the mistake", status: "✘ 有錯字", cls: "status-no" }
+          ],
+          prompt: 'I like <span class="error-highlight">neither</span> snakes <span class="error-highlight">or</span> spiders.',
+          sub: "這句哪裡出錯了？請選出正確的改正句子：",
+          options: [
+            "I like neither snakes nor spiders.",
+            "I don't like neither snakes nor spiders.",
+            "I like either snakes nor spiders.",
+            "I like neither snakes and spiders."
+          ],
+          correct: 0,
+          speak: "I like neither snakes nor spiders.",
+          explain: "neither 必須配搭 nor，不能配 or！"
+        },
+        {
+          type: "捉錯處！Spot the Mistake",
+          isError: true,
+          clues: [
+            { emoji: "🔍", label: "Double negative", status: "✘ 雙重否定", cls: "status-no" }
+          ],
+          prompt: 'Ben <span class="error-highlight">doesn\'t like neither</span> coffee <span class="error-highlight">nor</span> tea.',
+          sub: "不能有雙重否定！請選出正確的句子：",
+          options: [
+            "Ben doesn't likes neither coffee nor tea.",
+            "Ben likes neither coffee or tea.",
+            "Ben likes neither coffee nor tea.",
+            "Ben doesn't like neither coffee or tea."
+          ],
+          correct: 2,
+          speak: "Ben likes neither coffee nor tea.",
+          explain: "neither ... nor 本身已有否定意思，不可再用 doesn't（注意第三人稱單數 likes 要加 s）。"
+        },
+        {
+          type: "情境選擇題",
+          clues: [
+            { emoji: "👵", label: "visit elderly home", status: "? 建議", cls: "status-ask" }
+          ],
+          prompt: "We want to do volunteer work. ______",
+          sub: "用 Shall we ...? 提出義工活動建議：",
+          options: [
+            "Shall we visiting an elderly home?",
+            "Shall we visit an elderly home?",
+            "Yes, let's visit an elderly home?",
+            "Shall we visited an elderly home?"
+          ],
+          correct: 1,
+          speak: "Shall we visit an elderly home?",
+          explain: "Shall we + 原形動詞 visit ...? 用於提出建議。"
+        },
+        {
+          type: "填空配對",
+          clues: [
+            { emoji: "⛈️", label: "go hiking", status: "✘ 下雨", cls: "status-no" },
+            { emoji: "🏖️", label: "go to the beach", status: "✘ 下雨", cls: "status-no" }
+          ],
+          prompt: "It is raining heavily! We can ______ go hiking ______ go to the beach.",
+          sub: "天氣惡劣，兩個活動都不能去：",
+          options: [
+            "either ... or",
+            "neither ... or",
+            "neither ... nor",
+            "either ... nor"
+          ],
+          correct: 2,
+          speak: "We can neither go hiking nor go to the beach.",
+          explain: "表示兩者皆不可以，用 neither ... nor。"
+        },
+        {
+          type: "填空配對",
+          clues: [
+            { emoji: "🎬", label: "watch a film", status: "✔ 可以", cls: "status-yes" },
+            { emoji: "🎲", label: "play board games", status: "✔ 可以", cls: "status-yes" }
+          ],
+          prompt: "Since it's raining, we can ______ watch a film ______ play board games at home.",
+          sub: "室內有兩個好選擇，二選一：",
+          options: [
+            "neither ... nor",
+            "either ... or",
+            "either ... nor",
+            "neither ... or"
+          ],
+          correct: 1,
+          speak: "We can either watch a film or play board games at home.",
+          explain: "兩個正面選擇之間二選一，用 either ... or。"
+        },
+        {
+          type: "捉錯處！Spot the Mistake",
+          isError: true,
+          clues: [
+            { emoji: "⚠️", label: "Verb form", status: "✘ 動詞錯誤", cls: "status-no" }
+          ],
+          prompt: '<span class="error-highlight">Shall we having</span> a picnic this Sunday?',
+          sub: "找出錯誤並選出正確句子：",
+          options: [
+            "Shall we has a picnic this Sunday?",
+            "Shall we to have a picnic this Sunday?",
+            "Shall we have a picnic this Sunday?",
+            "Shall we had a picnic this Sunday?"
+          ],
+          correct: 2,
+          speak: "Shall we have a picnic this Sunday?",
+          explain: "Shall we 後須用原形動詞 have。"
+        },
+        {
+          type: "情境對話",
+          clues: [
+            { emoji: "💬", label: "Reply to Shall we...?", status: "✔ 贊成", cls: "status-yes" }
+          ],
+          prompt: 'A: "Shall we clean the beach tomorrow?"  B: "______"',
+          sub: "B 贊成這個建議，哪一句最合適？",
+          options: [
+            "Good idea! Let's go.",
+            "No, I neither clean it.",
+            "Yes, we shall going.",
+            "I either go tomorrow."
+          ],
+          correct: 0,
+          speak: "Good idea! Let's go.",
+          explain: "回應 Shall we...? 表示贊成時，常用 Good idea! / Sure! / Let's ...。"
+        },
+        {
+          type: "情境選擇題",
+          clues: [
+            { emoji: "👗", label: "blue dress", status: "✔ 可試", cls: "status-yes" },
+            { emoji: "👚", label: "red dress", status: "✔ 可試", cls: "status-yes" }
+          ],
+          prompt: "In a clothes shop: Amy wants one new dress.",
+          sub: "店員建議她二選一試穿：",
+          options: [
+            "You can neither try the blue dress nor the red dress.",
+            "You can either try the blue dress or the red dress.",
+            "You can either try the blue dress nor the red dress.",
+            "Shall you try neither the blue dress or red dress?"
+          ],
+          correct: 1,
+          speak: "You can either try the blue dress or the red dress.",
+          explain: "提供兩個選擇讓對方二選一，用 either ... or。"
+        },
+        {
+          type: "情境選擇題",
+          clues: [
+            { emoji: "🍦", label: "ice cream", status: "✘ 不想吃", cls: "status-no" },
+            { emoji: "🍰", label: "cake", status: "✘ 不想吃", cls: "status-no" }
+          ],
+          prompt: "Peter is very full after dinner.",
+          sub: "他兩款甜品都不想吃：",
+          options: [
+            "Peter wants neither ice cream nor cake.",
+            "Peter wants either ice cream or cake.",
+            "Peter doesn't want neither ice cream nor cake.",
+            "Peter wants neither ice cream or cake."
+          ],
+          correct: 0,
+          speak: "Peter wants neither ice cream nor cake.",
+          explain: "肯定動詞 wants + neither ... nor ...，表示「兩樣都不想要」。"
+        },
+        {
+          type: "進階挑戰（主語一致）",
+          clues: [
+            { emoji: "👧", label: "Mary (1)", status: "✘ 沒去", cls: "status-no" },
+            { emoji: "👦👦", label: "her brothers (2)", status: "✘ 沒去", cls: "status-no" }
+          ],
+          prompt: "Neither Mary nor her brothers ______ at home right now.",
+          sub: "提示：動詞要跟隨較近的主語 (her brothers)！",
+          options: [
+            "is",
+            "are",
+            "am",
+            "be"
+          ],
+          correct: 1,
+          speak: "Neither Mary nor her brothers are at home right now.",
+          explain: "neither A nor B 作主語時，動詞跟隨較近的 B（her brothers 為複數），所以用 are。"
+        },
+        {
+          type: "進階挑戰（主語一致）",
+          clues: [
+            { emoji: "👩‍🏫", label: "teachers", status: "✔ 其中一方", cls: "status-yes" },
+            { emoji: "👨‍💼", label: "the principal", status: "✔ 其中一方", cls: "status-yes" }
+          ],
+          prompt: "Either the teachers or the principal ______ coming to our party.",
+          sub: "提示：動詞跟隨較近的主語 (the principal)！",
+          options: [
+            "are",
+            "were",
+            "is",
+            "be"
+          ],
+          correct: 2,
+          speak: "Either the teachers or the principal is coming to our party.",
+          explain: "either A or B 作主語時，動詞跟隨較近的 B（the principal 為單數），所以用 is。"
+        },
+        {
+          type: "情境對話",
+          clues: [
+            { emoji: "🏛️", label: "museum", status: "✘ 不去", cls: "status-no" },
+            { emoji: "🦁", label: "zoo", status: "✘ 不去", cls: "status-no" },
+            { emoji: "🚴", label: "cycling", status: "? 新建議", cls: "status-ask" }
+          ],
+          prompt: "I want to ______ visit the museum ______ go to the zoo. ______ go cycling instead?",
+          sub: "一次考齊兩個句型！選出正確組合：",
+          options: [
+            "either ... or ... / Shall we",
+            "neither ... nor ... / Shall we",
+            "neither ... or ... / Let's we",
+            "neither ... nor ... / Shall we going"
+          ],
+          correct: 1,
+          speak: "I want to neither visit the museum nor go to the zoo. Shall we go cycling instead?",
+          explain: "前面兩者都不想去用 neither ... nor；後面提出新建議用 Shall we + 原形動詞 go。"
+        }
+      ];
+
+      // ---------- Mode Switching ----------
+      const panels = {
+        quiz: document.getElementById("panel-quiz"),
+        ttt: document.getElementById("panel-ttt"),
+        spinner: document.getElementById("panel-spinner")
+      };
+
+      document.querySelectorAll(".mode-tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const mode = tab.dataset.mode;
+          document.querySelectorAll(".mode-tab").forEach((t) => t.classList.remove("active"));
+          tab.classList.add("active");
+          Object.keys(panels).forEach((k) => {
+            panels[k].classList.toggle("hidden", k !== mode);
+          });
+          sfx.click();
+        });
+      });
+
+      // ---------- MODE 1: QUIZ LOGIC ----------
+      let quizList = [];
+      let quizIdx = 0;
+      let quizAnswered = false;
+      let quizCorrectCount = 0;
+
+      function shuffle(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function initQuiz() {
+        quizList = shuffle(questionBank);
+        quizIdx = 0;
+        quizCorrectCount = 0;
+        document.getElementById("quizActiveView").classList.remove("hidden");
+        document.getElementById("quizSummary").classList.add("hidden");
+        renderQuizQuestion();
+      }
+
+      function renderQuizQuestion() {
+        quizAnswered = false;
+        const q = quizList[quizIdx];
+        const badge = document.getElementById("quizTypeBadge");
+        badge.textContent = q.type;
+        badge.className = "badge" + (q.isError ? " badge-warn" : "");
+
+        document.getElementById("quizCounter").textContent = `Question ${quizIdx + 1} / ${quizList.length}`;
+        document.getElementById("quizProgress").style.width = `${((quizIdx + 1) / quizList.length) * 100}%`;
+
+        const cluesEl = document.getElementById("quizClues");
+        cluesEl.innerHTML = q.clues
+          .map(
+            (c) => `
+            <div class="clue-item">
+              <div class="clue-emoji">${c.emoji}</div>
+              <div class="clue-label">${c.label}</div>
+              <div class="clue-status ${c.cls}">${c.status}</div>
+            </div>`
+          )
+          .join("");
+
+        document.getElementById("quizPrompt").innerHTML = q.prompt;
+        document.getElementById("quizSub").textContent = q.sub;
+
+        const letters = ["A", "B", "C", "D"];
+        const optionsEl = document.getElementById("quizOptions");
+        optionsEl.innerHTML = "";
+        q.options.forEach((opt, i) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-btn";
+          btn.innerHTML = `<span class="option-letter">${letters[i]}</span><span>${opt}</span>`;
+          btn.addEventListener("click", () => handleQuizAnswer(i, btn));
+          optionsEl.appendChild(btn);
+        });
+
+        document.getElementById("quizFeedback").classList.add("hidden");
+      }
+
+      function handleQuizAnswer(selectedIdx, btnEl) {
+        if (quizAnswered) return;
+        quizAnswered = true;
+        const q = quizList[quizIdx];
+        const allBtns = document.querySelectorAll("#quizOptions .option-btn");
+        allBtns.forEach((b) => (b.disabled = true));
+
+        const fb = document.getElementById("quizFeedback");
+        const fbText = document.getElementById("quizFeedbackText");
+        fb.classList.remove("hidden", "ok", "bad");
+
+        if (selectedIdx === q.correct) {
+          btnEl.classList.add("correct");
+          fb.classList.add("ok");
+          fbText.innerHTML = `✅ 答對了！（${teamTemplates[activeTeam].name} +2 分）<br><span style="font-weight:600;">${q.explain}</span>`;
+          quizCorrectCount += 1;
+          addScoreToActive(2);
+          sfx.correct();
+        } else {
+          btnEl.classList.add("wrong");
+          allBtns[q.correct].classList.add("correct");
+          fb.classList.add("bad");
+          fbText.innerHTML = `❌ 再留意一下！<br><span style="font-weight:600;">${q.explain}</span>`;
+          sfx.wrong();
+        }
+      }
+
+      document.getElementById("btnNextQuestion").addEventListener("click", () => {
+        rotateTeam();
+        quizIdx += 1;
+        if (quizIdx >= quizList.length) {
+          document.getElementById("quizActiveView").classList.add("hidden");
+          document.getElementById("quizSummary").classList.remove("hidden");
+          document.getElementById("quizSummaryText").textContent =
+            `全班共答對 ${quizCorrectCount} / ${quizList.length} 題！請查看上方計分板公佈冠軍組別。`;
+          sfx.win();
+        } else {
+          renderQuizQuestion();
+        }
+      });
+
+      document.getElementById("btnRestartQuiz").addEventListener("click", initQuiz);
+
+      document.getElementById("btnSpeakPrompt").addEventListener("click", () => {
+        const tmp = document.createElement("div");
+        tmp.innerHTML = quizList[quizIdx].prompt.replace(/______/g, "blank");
+        speakText(tmp.textContent);
+      });
+
+      document.getElementById("btnSpeakAnswer").addEventListener("click", () => {
+        speakText(quizList[quizIdx].speak);
+      });
+
+      // ---------- MODE 2: TIC-TAC-TOE LOGIC ----------
+      const tttBoardData = [
+        { emoji: "🍕 / 🍔", tag: "✔ / ✔" },
+        { emoji: "🏊 / 🚴", tag: "✘ / ✘" },
+        { emoji: "🌳 郊遊", tag: "? 建議" },
+        { emoji: "🔍 改錯", tag: "neither..or?" },
+        { emoji: "🎬 / 🎲", tag: "✔ / ✔" },
+        { emoji: "⛈️ / 🏖️", tag: "✘ / ✘" },
+        { emoji: "🔍 改錯", tag: "Shall we..?" },
+        { emoji: "🍦 / 🍰", tag: "✘ / ✘" },
+        { emoji: "👵 探訪", tag: "? 建議" }
+      ];
+
+      let tttOwners = Array(9).fill(null); // "O" or "X"
+      let tttTurn = "O";
+      let tttWinLine = [];
+      let tttPool = [];
+      let tttPendingCell = null;
+      let tttCurrentQ = null;
+
+      const winLines = [
+        [0, 1, 2], [3, 4, 5], [6, 7, 8],
+        [0, 3, 6], [1, 4, 7], [2, 5, 8],
+        [0, 4, 8], [2, 4, 6]
+      ];
+
+      function initTtt() {
+        tttOwners = Array(9).fill(null);
+        tttTurn = "O";
+        tttWinLine = [];
+        tttPool = shuffle(questionBank);
+        renderTtt();
+      }
+
+      function checkTttWin() {
+        for (const line of winLines) {
+          const [a, b, c] = line;
+          if (tttOwners[a] && tttOwners[a] === tttOwners[b] && tttOwners[a] === tttOwners[c]) {
+            return line;
+          }
+        }
+        return null;
+      }
+
+      function renderTtt() {
+        const banner = document.getElementById("tttTurnBanner");
+        if (tttWinLine.length) {
+          const winner = tttOwners[tttWinLine[0]];
+          banner.textContent = `🎉 恭喜 ${winner === "O" ? "藍組 (O)" : "紅組 (X)"} 連成一線勝出！(+5 分)`;
+          banner.style.background = winner === "O" ? "var(--team-a-bg)" : "var(--team-b-bg)";
+        } else if (tttOwners.every(Boolean)) {
+          banner.textContent = "🤝 平手！按「開新九宮格」再戰一局";
+          banner.style.background = "var(--warning-light)";
+        } else {
+          banner.textContent = `現在輪到：${tttTurn === "O" ? "🔵 藍組 (O)" : "🔴 紅組 (X)"}`;
+          banner.style.background = tttTurn === "O" ? "var(--team-a-bg)" : "var(--team-b-bg)";
+        }
+
+        const grid = document.getElementById("tttGrid");
+        grid.innerHTML = "";
+        tttBoardData.forEach((cell, idx) => {
+          const owner = tttOwners[idx];
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "ttt-cell" +
+            (owner ? ` claimed-${owner}` : "") +
+            (tttWinLine.includes(idx) ? " ttt-win-cell" : "");
+          btn.disabled = Boolean(owner) || tttWinLine.length > 0;
+
+          if (owner) {
+            btn.innerHTML = `<span class="ttt-cell-num">#${idx + 1}</span><div class="ttt-mark">${owner === "O" ? "⭕" : "❌"}</div>`;
+          } else {
+            btn.innerHTML = `
+              <span class="ttt-cell-num">#${idx + 1}</span>
+              <div class="ttt-cell-emoji">${cell.emoji}</div>
+              <div class="ttt-cell-tag">${cell.tag}</div>
+            `;
+          }
+          btn.addEventListener("click", () => openTttChallenge(idx));
+          grid.appendChild(btn);
+        });
+      }
+
+      function openTttChallenge(cellIdx) {
+        tttPendingCell = cellIdx;
+        if (tttPool.length === 0) tttPool = shuffle(questionBank);
+        tttCurrentQ = tttPool.pop();
+
+        document.getElementById("tttModalTitle").textContent =
+          `方格 #${cellIdx + 1} 挑戰（${tttTurn === "O" ? "🔵 藍組 O" : "🔴 紅組 X"}）`;
+
+        document.getElementById("tttModalClues").innerHTML = tttCurrentQ.clues
+          .map(
+            (c) => `
+            <div class="clue-item">
+              <div class="clue-emoji">${c.emoji}</div>
+              <div class="clue-label">${c.label}</div>
+              <div class="clue-status ${c.cls}">${c.status}</div>
+            </div>`
+          )
+          .join("");
+
+        document.getElementById("tttModalPrompt").innerHTML = tttCurrentQ.prompt;
+        document.getElementById("tttModalSub").textContent = tttCurrentQ.sub;
+
+        const optsEl = document.getElementById("tttModalOptions");
+        optsEl.innerHTML = "";
+        const letters = ["A", "B", "C", "D"];
+        let answered = false;
+
+        tttCurrentQ.options.forEach((opt, i) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-btn";
+          btn.innerHTML = `<span class="option-letter">${letters[i]}</span><span>${opt}</span>`;
+          btn.addEventListener("click", () => {
+            if (answered) return;
+            answered = true;
+            optsEl.querySelectorAll("button").forEach((b) => (b.disabled = true));
+            const fb = document.getElementById("tttModalFeedback");
+            const fbText = document.getElementById("tttModalFeedbackText");
+            fb.classList.remove("hidden", "ok", "bad");
+
+            if (i === tttCurrentQ.correct) {
+              btn.classList.add("correct");
+              fb.classList.add("ok");
+              tttOwners[tttPendingCell] = tttTurn;
+              const teamIdx = tttTurn === "O" ? 0 : 1;
+              teamTemplates[teamIdx].score += 1;
+
+              const win = checkTttWin();
+              if (win) {
+                tttWinLine = win;
+                teamTemplates[teamIdx].score += 5;
+                fbText.innerHTML = `🎉 答對並連成一線！${tttTurn === "O" ? "藍組" : "紅組"} 額外 +5 分！<br>${tttCurrentQ.explain}`;
+                sfx.win();
+              } else {
+                fbText.innerHTML = `✅ 成功佔領 #${tttPendingCell + 1}！（+1 分）<br>${tttCurrentQ.explain}`;
+                sfx.correct();
+              }
+              renderTeams();
+            } else {
+              btn.classList.add("wrong");
+              optsEl.querySelectorAll("button")[tttCurrentQ.correct].classList.add("correct");
+              fb.classList.add("bad");
+              fbText.innerHTML = `❌ 答錯了，未能佔領方格，換組作答！<br>${tttCurrentQ.explain}`;
+              sfx.wrong();
+            }
+            tttTurn = tttTurn === "O" ? "X" : "O";
+          });
+          optsEl.appendChild(btn);
+        });
+
+        document.getElementById("tttModalFeedback").classList.add("hidden");
+        document.getElementById("tttModal").classList.remove("hidden");
+      }
+
+      document.getElementById("btnTttContinue").addEventListener("click", () => {
+        document.getElementById("tttModal").classList.add("hidden");
+        renderTtt();
+      });
+
+      document.getElementById("btnCloseTttModal").addEventListener("click", () => {
+        document.getElementById("tttModal").classList.add("hidden");
+        renderTtt();
+      });
+
+      document.getElementById("btnTttNew").addEventListener("click", () => {
+        sfx.click();
+        initTtt();
+      });
+
+      // ---------- MODE 3: SPEAKING SPINNER ----------
+      const situations = [
+        { main: "☀️ Sunny Sunday", sub: "It's a sunny Sunday!" },
+        { main: "🌧️ Rainy Afternoon", sub: "It's raining outside!" },
+        { main: "🎉 School Holiday", sub: "Tomorrow is a school holiday!" },
+        { main: "💰 Budget: $50", sub: "We only have $50!" },
+        { main: "⏰ Free Time", sub: "We have two free hours!" },
+        { main: "🤝 Volunteer Day", sub: "We want to help others!" }
+      ];
+
+      const activityPairs = [
+        {
+          aEmoji: "🏊", aText: "go swimming",
+          bEmoji: "🚴", bText: "go cycling",
+          mood: "both_yes",
+          grammar: "either ... or"
+        },
+        {
+          aEmoji: "🍕", aText: "eat pizza",
+          bEmoji: "🍣", bText: "eat sushi",
+          mood: "both_no",
+          grammar: "neither ... nor"
+        },
+        {
+          aEmoji: "🌳", aText: "visit the country park",
+          bEmoji: "🏖️", bText: "go to the beach",
+          mood: "ask",
+          grammar: "Shall we ...?"
+        },
+        {
+          aEmoji: "🎬", aText: "watch a film",
+          bEmoji: "🎲", bText: "play board games",
+          mood: "both_yes",
+          grammar: "either ... or"
+        },
+        {
+          aEmoji: "🦁", aText: "go to the zoo",
+          bEmoji: "🏛️", bText: "visit the museum",
+          mood: "both_no",
+          grammar: "neither ... nor"
+        },
+        {
+          aEmoji: "👵", aText: "visit an elderly home",
+          bEmoji: "🧹", bText: "clean the beach",
+          mood: "ask",
+          grammar: "Shall we ...?"
+        }
+      ];
+
+      let currentSample = "We can either go swimming or go cycling.";
+      let timerInterval = null;
+      let timerLeft = 20;
+
+      function updateSpinnerCard(sit, pair) {
+        document.getElementById("slotSitMain").textContent = sit.main;
+        document.getElementById("slotSitSub").textContent = sit.sub;
+
+        let iconStr = "";
+        if (pair.mood === "both_yes") {
+          iconStr = `${pair.aEmoji} ✔ &nbsp;/&nbsp; ${pair.bEmoji} ✔`;
+          currentSample = `We can either ${pair.aText} or ${pair.bText}.`;
+        } else if (pair.mood === "both_no") {
+          iconStr = `${pair.aEmoji} ✘ &nbsp;/&nbsp; ${pair.bEmoji} ✘`;
+          currentSample = `I want to neither ${pair.aText} nor ${pair.bText}.`;
+        } else {
+          iconStr = `${pair.aEmoji} ? &nbsp;/&nbsp; ${pair.bEmoji} ?`;
+          currentSample = `Shall we ${pair.aText} or ${pair.bText}?`;
+        }
+
+        document.getElementById("slotOptMain").innerHTML = iconStr;
+        document.getElementById("slotOptSub").textContent = `${pair.aText} / ${pair.bText}`;
+        document.getElementById("slotGramMain").textContent = pair.grammar;
+        document.getElementById("slotGramSub").textContent =
+          pair.mood === "both_no" ? "注意：不要用 don't，並用 nor！" :
+          pair.mood === "ask" ? "注意：Shall we 後接原形動詞！" : "二選一，請用完整句子表達！";
+        document.getElementById("sampleText").textContent = `參考例句：${currentSample}`;
+      }
+
+      document.getElementById("btnSpin").addEventListener("click", () => {
+        sfx.click();
+        document.getElementById("sampleBox").classList.add("hidden");
+        const cards = [
+          document.getElementById("slotSituation"),
+          document.getElementById("slotOptions"),
+          document.getElementById("slotGrammar")
+        ];
+        cards.forEach((c) => c.classList.add("spinning"));
+
+        let ticks = 0;
+        const spinInt = setInterval(() => {
+          const s = situations[Math.floor(Math.random() * situations.length)];
+          const p = activityPairs[Math.floor(Math.random() * activityPairs.length)];
+          updateSpinnerCard(s, p);
+          ticks += 1;
+          if (ticks >= 10) {
+            clearInterval(spinInt);
+            cards.forEach((c) => c.classList.remove("spinning"));
+            sfx.correct();
+          }
+        }, 70);
+      });
+
+      document.getElementById("btnToggleSample").addEventListener("click", () => {
+        document.getElementById("sampleBox").classList.toggle("hidden");
+        sfx.click();
+      });
+
+      document.getElementById("btnSpeakSample").addEventListener("click", () => {
+        speakText(currentSample);
+      });
+
+      document.getElementById("btnTimerStart").addEventListener("click", () => {
+        clearInterval(timerInterval);
+        timerLeft = 20;
+        const disp = document.getElementById("timerDisplay");
+        disp.textContent = `${timerLeft}s`;
+        sfx.click();
+        timerInterval = setInterval(() => {
+          timerLeft -= 1;
+          disp.textContent = `${timerLeft}s`;
+          if (timerLeft <= 0) {
+            clearInterval(timerInterval);
+            disp.textContent = "Time's up!";
+            sfx.wrong();
+          }
+        }, 1000);
+      });
+
+      // ---------- Cheat Sheet Modal ----------
+      document.getElementById("btnCheat").addEventListener("click", () => {
+        document.getElementById("cheatModal").classList.remove("hidden");
+        sfx.click();
+      });
+
+      document.getElementById("btnCloseCheat").addEventListener("click", () => {
+        document.getElementById("cheatModal").classList.add("hidden");
+      });
+
+      document.getElementById("cheatModal").addEventListener("click", (e) => {
+        if (e.target === e.currentTarget) e.currentTarget.classList.add("hidden");
+      });
+
+      // ---------- Init ----------
+      renderTeams();
+      initQuiz();
+      initTtt();
+      updateSpinnerCard(situations[0], activityPairs[0]);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1807 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Weekend Trip Planner — Longman Elect Unit 4</title>
+  <style>
+    :root {
+      --bg: #f0f7ff;
+      --surface: #ffffff;
+      --surface-soft: #f1f6fd;
+      --border: #cfe0f5;
+      --text: #1e293b;
+      --muted: #52647d;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-soft: #dbeafe;
+      --accent: #7c3aed;
+      --accent-soft: #ede9fe;
+      --success: #16a34a;
+      --success-soft: #dcfce7;
+      --warning: #d97706;
+      --warning-soft: #fef3c7;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --radius: 20px;
+      --shadow: 0 10px 28px rgba(37, 99, 235, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", "PingFang HK", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      background: linear-gradient(180deg, #e8f2ff 0%, #f7fbff 100%);
+      color: var(--text);
+      line-height: 1.5;
+      touch-action: manipulation;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Header */
+    .topbar {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 26px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(17px, 2.5vw, 22px);
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      touch-action: manipulation;
+      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 46px;
+      padding: 10px 16px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 800;
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 2px solid var(--border);
+    }
+
+    .btn:hover:not(:disabled) {
+      background: #e2eefc;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-dark);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+      border-color: var(--success);
+    }
+
+    .btn-warning {
+      background: var(--warning);
+      color: #fff;
+      border-color: var(--warning);
+    }
+
+    /* Status & Level Strip */
+    .status-bar {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .levels-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .level-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      background: var(--surface-soft);
+      color: var(--muted);
+      border: 2px solid var(--border);
+    }
+
+    .level-pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .level-pill.done {
+      background: var(--success-soft);
+      color: var(--success);
+      border-color: #86efac;
+    }
+
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 14px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1.5px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #2563eb, #10b981);
+      transition: width 0.3s ease;
+    }
+
+    .score-pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--warning-soft);
+      color: #92400e;
+      font-weight: 900;
+      font-size: 15px;
+      border: 2px solid #fcd34d;
+    }
+
+    /* Main Stage Card */
+    .stage {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 24px;
+      padding: clamp(16px, 3vw, 28px);
+      box-shadow: var(--shadow);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .level-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .level-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: #5b21b6;
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .review-badge {
+      background: var(--warning-soft);
+      color: #92400e;
+    }
+
+    /* Character Dialogue Bubble */
+    .dialogue-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #fde68a, #fca5a5);
+      border: 2.5px solid #fff;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .speech-bubble {
+      flex: 1;
+      background: var(--surface-soft);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 18px;
+      position: relative;
+    }
+
+    .speaker-name {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+
+    .speech-text {
+      font-size: clamp(17px, 2.3vw, 21px);
+      font-weight: 800;
+      color: var(--text);
+      margin: 0;
+    }
+
+    /* Activity Cards (2 cards in L1/L2, 4 cards in L3) */
+    .activity-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .activity-card {
+      background: #fff;
+      border: 2.5px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.04);
+      text-align: left;
+    }
+
+    .activity-card.selectable {
+      cursor: pointer;
+      min-height: 82px;
+    }
+
+    .activity-card.selectable:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #f8fbff;
+    }
+
+    .activity-card.selected-ok {
+      border-color: var(--success);
+      background: var(--success-soft);
+    }
+
+    .activity-card.selected-bad {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .act-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: var(--surface-soft);
+      display: grid;
+      place-items: center;
+      font-size: 32px;
+      flex-shrink: 0;
+    }
+
+    .act-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .act-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .act-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .tag {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--muted);
+    }
+
+    .tag-like { background: var(--success-soft); color: var(--success); }
+    .tag-dislike { background: var(--danger-soft); color: var(--danger); }
+    .tag-choice { background: var(--primary-soft); color: var(--primary-dark); }
+
+    .mood-face {
+      font-size: 30px;
+      flex-shrink: 0;
+    }
+
+    /* Prompt Box */
+    .prompt-box {
+      background: #fffbeb;
+      border: 2px solid #fde68a;
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin-bottom: 16px;
+    }
+
+    .prompt-instruction {
+      font-size: 14px;
+      font-weight: 800;
+      color: #92400e;
+      margin: 0 0 4px;
+    }
+
+    .prompt-sentence {
+      font-size: clamp(18px, 2.4vw, 22px);
+      font-weight: 800;
+      color: var(--text);
+      margin: 0;
+    }
+
+    /* Level 1 Options */
+    .options-list {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .opt-btn {
+      background: #fff;
+      border: 2.5px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 18px;
+      min-height: 60px;
+      text-align: left;
+      font-size: clamp(16px, 2.2vw, 19px);
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #f5f9ff;
+    }
+
+    .opt-letter {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .opt-btn.is-correct {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: #14532d;
+    }
+
+    .opt-btn.is-correct .opt-letter {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .opt-btn.is-wrong {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: #7f1d1d;
+    }
+
+    /* Level 2 Word Tile Builder */
+    .answer-tray {
+      min-height: 76px;
+      background: var(--surface-soft);
+      border: 2.5px dashed #93c5fd;
+      border-radius: 18px;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .tray-placeholder {
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .word-tile {
+      min-height: 48px;
+      padding: 10px 16px;
+      border-radius: 14px;
+      background: #fff;
+      border: 2.5px solid var(--primary);
+      color: var(--primary-dark);
+      font-size: 18px;
+      font-weight: 800;
+      box-shadow: 0 3px 0 #bfdbfe;
+    }
+
+    .word-tile.in-tray {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 3px 0 #1e40af;
+    }
+
+    .word-tile.used {
+      opacity: 0.35;
+      pointer-events: none;
+      box-shadow: none;
+    }
+
+    .qmark-fixed {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--primary-dark);
+      margin-left: auto;
+      padding-left: 6px;
+    }
+
+    /* Level 3 Constraints & Blanks */
+    .constraints-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .constraint-card {
+      background: var(--surface-soft);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .blank-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 110px;
+      min-height: 40px;
+      padding: 4px 12px;
+      margin: 2px 4px;
+      border-radius: 10px;
+      border: 2.5px dashed var(--primary);
+      background: #fff;
+      color: var(--primary-dark);
+      font-size: 17px;
+      font-weight: 800;
+      vertical-align: middle;
+    }
+
+    .blank-slot.filled {
+      border-style: solid;
+      background: var(--primary-soft);
+    }
+
+    /* Grammar Doctor & Success Feedback */
+    .doctor-box {
+      border-radius: 18px;
+      padding: 14px 18px;
+      margin-top: 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: var(--danger-soft);
+      border: 2.5px solid #fca5a5;
+      color: #7f1d1d;
+      animation: popIn 0.2s ease;
+    }
+
+    .doctor-box.success {
+      background: var(--success-soft);
+      border-color: #86efac;
+      color: #14532d;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .doctor-icon {
+      font-size: 32px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .doctor-title {
+      font-size: 16px;
+      font-weight: 900;
+      margin: 0 0 2px;
+    }
+
+    .doctor-msg {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    /* Summary & Start Screens */
+    .center-screen {
+      text-align: center;
+      padding: 20px 10px;
+    }
+
+    .stars-row {
+      font-size: 54px;
+      letter-spacing: 6px;
+      margin: 10px 0;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      max-width: 600px;
+      margin: 18px auto;
+    }
+
+    .stat-card {
+      background: var(--surface-soft);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .stat-val {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--primary-dark);
+    }
+
+    .stat-lbl {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal {
+      background: #fff;
+      border-radius: 22px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 22px;
+      border: 2px solid var(--border);
+      box-shadow: 0 24px 48px rgba(15, 23, 42, 0.25);
+    }
+
+    .rule-card {
+      background: var(--surface-soft);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 10px;
+    }
+
+    .rule-card h3 {
+      margin: 0 0 4px;
+      color: var(--primary-dark);
+      font-size: 17px;
+    }
+
+    .rule-card p {
+      margin: 4px 0;
+      font-size: 15px;
+    }
+
+    @media (max-width: 600px) {
+      .container { padding: 10px; }
+      .dialogue-row { flex-direction: column; align-items: stretch; }
+      .avatar { width: 52px; height: 52px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">🎒</div>
+        <div>
+          <h1>週末一日遊大作戰 Weekend Trip Planner</h1>
+          <p>Longman Elect P.5–P.6 • Shall we...? / either... or / neither... nor</p>
+        </div>
+      </div>
+      <div class="toolbar">
+        <button class="btn" id="btnRules" type="button">📖 文法小錦囊</button>
+        <button class="btn" id="btnAccent" type="button">🇬🇧 英語：en-GB</button>
+        <button class="btn" id="btnAutoSpeak" type="button">🔊 自動朗讀：開</button>
+      </div>
+    </header>
+
+    <!-- Status Strip -->
+    <section class="status-bar" id="statusBar">
+      <div class="levels-pills">
+        <span class="level-pill active" id="pillL1">Level 1 喜好判斷</span>
+        <span class="level-pill" id="pillL2">Level 2 建議接龍</span>
+        <span class="level-pill" id="pillL3">Level 3 終極配對</span>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <span id="progressText" style="font-weight:800; font-size:14px; color:var(--muted);">1 / 15</span>
+      </div>
+      <div class="score-pill" id="scorePill">⭐ 0 分</div>
+    </section>
+
+    <!-- Main Game Stage -->
+    <main class="stage">
+      <!-- Welcome Screen -->
+      <section class="center-screen" id="screenStart">
+        <div style="margin-bottom:12px;">
+          <!-- Friendly inline SVG illustration -->
+          <svg width="110" height="84" viewBox="0 0 110 84" fill="none" aria-hidden="true">
+            <rect x="6" y="10" width="98" height="66" rx="18" fill="#DBEAFE" stroke="#60A5FA" stroke-width="3"/>
+            <circle cx="36" cy="38" r="14" fill="#FDE68A" stroke="#F59E0B" stroke-width="2.5"/>
+            <circle cx="31" cy="36" r="2" fill="#1E293B"/>
+            <circle cx="41" cy="36" r="2" fill="#1E293B"/>
+            <path d="M31 43 Q36 47 41 43" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="74" cy="38" r="14" fill="#FBCFE8" stroke="#EC4899" stroke-width="2.5"/>
+            <circle cx="69" cy="36" r="2" fill="#1E293B"/>
+            <circle cx="79" cy="36" r="2" fill="#1E293B"/>
+            <path d="M69 43 Q74 47 79 43" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+            <path d="M48 64 H62" stroke="#2563EB" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h2 style="margin:0 0 8px; font-size:26px; font-weight:900;">跟朋友規劃週末一日遊！</h2>
+        <p style="max-width:600px; margin:0 auto 18px; color:var(--muted); font-weight:700; font-size:16px;">
+          全遊戲共有 <strong>3 個關卡（共 15 題）</strong>，幫 Tom、Amy、Ken 和 May 選出最棒的週末活動！<br>
+          答對後可聆聽標準英語示範朗讀，答錯還有「🩺 文法小醫生」即時提示喔！
+        </p>
+        <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+          <button class="btn btn-primary" id="btnStartGame" type="button" style="font-size:19px; padding:14px 30px;">🚀 開始挑戰 Start!</button>
+        </div>
+      </section>
+
+      <!-- Active Question View -->
+      <section id="screenPlay" class="hidden">
+        <div class="level-header">
+          <span class="level-badge" id="levelBadge">Level 1 • 情緒與喜好判斷</span>
+          <span style="font-weight:800; color:var(--muted);" id="qNumLabel">第 1 / 5 題</span>
+        </div>
+
+        <!-- Character Dialogue (L1 & L2) -->
+        <div class="dialogue-row" id="dialogueRow">
+          <div class="avatar" id="charAvatar"></div>
+          <div class="speech-bubble">
+            <div class="speaker-name" id="charName">Tom</div>
+            <p class="speech-text" id="charSpeech"></p>
+          </div>
+        </div>
+
+        <!-- Level 3 Two-Friend Constraints -->
+        <div class="constraints-grid hidden" id="l3Constraints"></div>
+
+        <!-- Activity Cards -->
+        <div class="activity-cards" id="activityCards"></div>
+
+        <!-- Prompt Area -->
+        <div class="prompt-box" id="promptBox">
+          <p class="prompt-instruction" id="promptInstruction"></p>
+          <p class="prompt-sentence" id="promptSentence"></p>
+        </div>
+
+        <!-- Level 1 Area -->
+        <div id="areaL1" class="hidden">
+          <div class="options-list" id="l1Options"></div>
+        </div>
+
+        <!-- Level 2 Area -->
+        <div id="areaL2" class="hidden">
+          <div class="answer-tray" id="l2Tray">
+            <span class="tray-placeholder">請依序點擊下方單字積木拼出問句…</span>
+            <span class="qmark-fixed">?</span>
+          </div>
+          <div class="word-bank" id="l2Bank"></div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn" id="btnL2Clear" type="button">🧹 清空重排</button>
+            <button class="btn btn-primary" id="btnL2Check" type="button">✅ 檢查答案 Check</button>
+          </div>
+        </div>
+
+        <!-- Level 3 Step B Area -->
+        <div id="areaL3StepB" class="hidden">
+          <div class="word-bank" id="l3Bank"></div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn" id="btnL3Clear" type="button">🧹 重填空格</button>
+            <button class="btn btn-primary" id="btnL3Check" type="button">✅ 檢查總結句子</button>
+          </div>
+        </div>
+
+        <!-- Grammar Doctor Error Box -->
+        <div class="doctor-box hidden" id="doctorBox">
+          <div class="doctor-icon">🩺</div>
+          <div>
+            <div class="doctor-title">文法小醫生提示</div>
+            <p class="doctor-msg" id="doctorMsg"></p>
+          </div>
+        </div>
+
+        <!-- Success & Speech Feedback Box -->
+        <div class="doctor-box success hidden" id="successBox">
+          <div style="display:flex; align-items:center; gap:12px; flex:1; min-width:220px;">
+            <div class="doctor-icon">🌟</div>
+            <div>
+              <div class="doctor-title" id="successTitle">Great job! 答對了！</div>
+              <p class="doctor-msg" id="successDialogue"></p>
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn" id="btnListenAgain" type="button">🔊 Listen Again</button>
+            <button class="btn btn-success" id="btnNext" type="button">下一題 ➜</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- End Summary & Mistake Review Screen -->
+      <section class="center-screen hidden" id="screenSummary">
+        <div class="stars-row" id="summaryStars">⭐⭐⭐</div>
+        <h2 id="summaryHeadline" style="margin:4px 0; font-size:28px; font-weight:900;">太棒了！週末行程規劃完成！</h2>
+        <p id="summarySub" style="color:var(--muted); font-weight:700; font-size:16px;"></p>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-val" id="statScore">0</div>
+            <div class="stat-lbl">總得分</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val" id="statFirstTry">0 / 15</div>
+            <div class="stat-lbl">一次答對題數</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val" id="statMistakes">0</div>
+            <div class="stat-lbl">待溫習錯題</div>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-top:14px;">
+          <button class="btn btn-warning hidden" id="btnReviewMistakes" type="button" style="font-size:17px; padding:12px 24px;">
+            🎯 錯題特訓 Review Mistakes
+          </button>
+          <button class="btn btn-primary" id="btnPlayAgain" type="button" style="font-size:17px; padding:12px 24px;">
+            🔁 重新挑戰全部關卡
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Grammar Rules Modal -->
+  <div class="modal-backdrop hidden" id="rulesModal" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <h2 id="rulesTitle" style="margin:0; font-size:22px; font-weight:900;">📖 Longman Elect 文法小錦囊</h2>
+        <button class="btn" id="btnCloseRules" type="button">✕ 關閉</button>
+      </div>
+      <div class="rule-card">
+        <h3>1. Shall we + base verb (原形動詞)...?</h3>
+        <p>用於提出建議，動詞<strong>不可加 -ing、-ed 或 to</strong>。</p>
+        <p>✅ <em><strong>Shall we go</strong> to the theme park?</em></p>
+      </div>
+      <div class="rule-card">
+        <h3>2. either A or B（二選一／兩者皆可）</h3>
+        <p>連接兩個正面選項，記得 <strong>either 配 or</strong>。</p>
+        <p>✅ <em>We can visit <strong>either</strong> the Science Museum <strong>or</strong> the Space Museum.</em></p>
+      </div>
+      <div class="rule-card">
+        <h3>3. neither A nor B（兩者皆不）</h3>
+        <p>必須配對 <strong>nor</strong>（不可用 or），而且<strong>動詞保持肯定形式</strong>，不可雙重否定！</p>
+        <p>✅ <em>I <strong>like neither</strong> hiking <strong>nor</strong> cycling.</em></p>
+        <p>✅ <em><strong>Neither</strong> Tom <strong>nor</strong> Amy <strong>wants</strong> to go.</em>（動詞跟隨較近的主語 Amy）</p>
+        <p>❌ <em>I <s>don't</s> like neither hiking <s>or</s> cycling.</em></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      // ---------- SVG Avatars (inline, crisp & offline) ----------
+      function makeAvatarSvg(bg, hair, shirt, smile = true) {
+        return `<svg width="46" height="46" viewBox="0 0 46 46" fill="none" aria-hidden="true">
+          <circle cx="23" cy="23" r="21" fill="${bg}"/>
+          <path d="M9 42 C11 33, 35 33, 37 42" fill="${shirt}"/>
+          <circle cx="23" cy="20" r="10" fill="#FDE6C4"/>
+          <path d="M13 18 C14 9, 32 9, 33 18 C30 13, 16 13, 13 18 Z" fill="${hair}"/>
+          <circle cx="19.5" cy="20" r="1.6" fill="#1E293B"/>
+          <circle cx="26.5" cy="20" r="1.6" fill="#1E293B"/>
+          ${smile
+            ? '<path d="M19 24.5 Q23 27.5 27 24.5" stroke="#1E293B" stroke-width="1.8" stroke-linecap="round"/>'
+            : '<path d="M19 26 Q23 23.5 27 26" stroke="#1E293B" stroke-width="1.8" stroke-linecap="round"/>'}
+        </svg>`;
+      }
+
+      const avatars = {
+        Tom: makeAvatarSvg("#DBEAFE", "#334155", "#2563EB"),
+        Amy: makeAvatarSvg("#FCE7F3", "#78350F", "#EC4899"),
+        Ken: makeAvatarSvg("#DCFCE7", "#1E293B", "#16A34A"),
+        May: makeAvatarSvg("#FEF3C7", "#92400E", "#D97706")
+      };
+
+      // ---------- Web Speech API & Offline Sound FX ----------
+      let speechAccent = "en-GB";
+      let autoSpeak = true;
+      let audioCtx = null;
+
+      function playChime(isOk) {
+        try {
+          if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          }
+          if (!audioCtx) return;
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          const notes = isOk ? [523.25, 659.25, 783.99] : [250, 195];
+          let t = audioCtx.currentTime;
+          notes.forEach((freq) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = isOk ? "triangle" : "sawtooth";
+            osc.frequency.setValueAtTime(freq, t);
+            gain.gain.setValueAtTime(0.11, t);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + 0.16);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(t);
+            osc.stop(t + 0.16);
+            t += 0.11;
+          });
+        } catch (_) {}
+      }
+
+      function speakDialogue(text) {
+        if (!("speechSynthesis" in window)) return;
+        window.speechSynthesis.cancel();
+        // Add subtle rhythmic emphasis around either / neither / nor / Shall we
+        const paced = text
+          .replace(/\b(either|neither|nor)\b/gi, " $1, ")
+          .replace(/\b(Shall we)\b/gi, "$1 ");
+        const utter = new SpeechSynthesisUtterance(paced);
+        utter.lang = speechAccent;
+        utter.rate = 0.88;
+        utter.pitch = 1.02;
+        window.speechSynthesis.speak(utter);
+      }
+
+      // ---------- Question Data (3 Levels x 5 Questions = 15 Questions) ----------
+      const questions = [
+        // ===== LEVEL 1 (5 Questions) =====
+        {
+          id: "L1-1",
+          level: 1,
+          speaker: "Tom",
+          speech: "It's a sunny Saturday! Look at these two activities.",
+          cards: [
+            { icon: "🏊", title: "swimming", tag: "😊 喜歡", tagCls: "tag-like", face: "😊" },
+            { icon: "🏸", title: "badminton", tag: "😊 喜歡", tagCls: "tag-like", face: "😊" }
+          ],
+          instruction: "Tom 兩個活動都喜歡，請選出最正確的句子：",
+          sentence: "I like both! We can enjoy ______ today.",
+          options: [
+            { text: "either swimming or badminton", ok: true },
+            { text: "neither swimming nor badminton", doctor: "兩個表情都是 😊 喜歡喔！表示兩者皆可要選 either ... or，不是 neither ... nor。" },
+            { text: "either swimming nor badminton", doctor: "小心！either 的好朋友是 or，不可以配搭 nor 喔！" },
+            { text: "neither swimming or badminton", doctor: "小心！neither 的好朋友是 nor，不是 or；而且這裡兩個都喜歡，要用 either ... or！" }
+          ],
+          fullDialogue: "I like both! We can enjoy either swimming or badminton today."
+        },
+        {
+          id: "L1-2",
+          level: 1,
+          speaker: "Amy",
+          speech: "Oh no, it is 34 degrees outside! Look at how I feel:",
+          cards: [
+            { icon: "🥾", title: "hiking", tag: "😫 不喜歡", tagCls: "tag-dislike", face: "😫" },
+            { icon: "🚴", title: "cycling", tag: "😫 不喜歡", tagCls: "tag-dislike", face: "😫" }
+          ],
+          instruction: "Amy 兩個活動都不喜歡，請選出正確句子：",
+          sentence: "It's too hot! I ______.",
+          options: [
+            { text: "like neither hiking or cycling", doctor: "小心！neither 的好朋友是 nor，不是 or 喔！" },
+            { text: "don't like neither hiking nor cycling", doctor: "小心雙重否定！neither 本身已經代表『不』，動詞要保持肯定形式（like），不能加 don't！" },
+            { text: "like neither hiking nor cycling", ok: true },
+            { text: "like either hiking nor cycling", doctor: "小心！either 要配 or，而表達『兩個都不』要用 neither ... nor！" }
+          ],
+          fullDialogue: "It's too hot! I like neither hiking nor cycling."
+        },
+        {
+          id: "L1-3",
+          level: 1,
+          speaker: "Ken",
+          speech: "We only have time for ONE place this afternoon!",
+          cards: [
+            { icon: "🎢", title: "the theme park", tag: "🤔 二選一", tagCls: "tag-choice", face: "🤔" },
+            { icon: "🦁", title: "the zoo", tag: "🤔 二選一", tagCls: "tag-choice", face: "🤔" }
+          ],
+          instruction: "從兩個地點中二選一，請選出正確句子：",
+          sentence: "Let's choose one! We can visit ______.",
+          options: [
+            { text: "neither the theme park nor the zoo", doctor: "他們是要從兩個地點中「二選一」，要用 either ... or 喔！" },
+            { text: "either the theme park or the zoo", ok: true },
+            { text: "either the theme park nor the zoo", doctor: "小心！either 必須配搭 or，不可以配搭 nor！" },
+            { text: "neither the theme park or the zoo", doctor: "小心！neither 的好朋友是 nor，不是 or；而且二選一應該用 either ... or！" }
+          ],
+          fullDialogue: "Let's choose one! We can visit either the theme park or the zoo."
+        },
+        {
+          id: "L1-4",
+          level: 1,
+          speaker: "May",
+          speech: "Let's order lunch! Look at these two dishes on the menu.",
+          cards: [
+            { icon: "🍛", title: "spicy curry", tag: "😫 不想吃", tagCls: "tag-dislike", face: "😫" },
+            { icon: "🍲", title: "sour soup", tag: "😫 不想吃", tagCls: "tag-dislike", face: "😫" }
+          ],
+          instruction: "May 兩款食物都不想吃，請選出正確句子：",
+          sentence: "Mmm... I ______.",
+          options: [
+            { text: "don't want neither spicy curry nor sour soup", doctor: "小心雙重否定！用了 neither ... nor 時，前面動詞必須保持肯定（want），不能再用 don't！" },
+            { text: "want neither spicy curry or sour soup", doctor: "小心！neither 的好朋友是 nor，不是 or 喔！" },
+            { text: "want either spicy curry or sour soup", doctor: "表情是 😫 不喜歡喔！兩樣都不要應該用 neither ... nor。" },
+            { text: "want neither spicy curry nor sour soup", ok: true }
+          ],
+          fullDialogue: "Mmm... I want neither spicy curry nor sour soup."
+        },
+        {
+          id: "L1-5",
+          level: 1,
+          speaker: "Ken",
+          speech: "Look! Tom and Amy are both very tired today.",
+          cards: [
+            { icon: "👦", title: "Tom", tag: "😫 疲倦", tagCls: "tag-dislike", face: "😫" },
+            { icon: "👧", title: "Amy", tag: "😫 疲倦", tagCls: "tag-dislike", face: "😫" }
+          ],
+          instruction: "表達「Tom 和 Amy 都不想去」，注意動詞形式與肯定結構：",
+          sentence: "______ to go roller-skating today.",
+          options: [
+            { text: "Neither Tom nor Amy wants", ok: true },
+            { text: "Neither Tom or Amy wants", doctor: "小心！neither 的好朋友是 nor，不是 or 喔！" },
+            { text: "Neither Tom nor Amy doesn't want", doctor: "小心雙重否定！neither ... nor 已經代表否定，動詞要保持肯定形式 wants！" },
+            { text: "Either Tom nor Amy wants", doctor: "兩個人都不想去，要用 neither ... nor；而且 either 不能配搭 nor 喔！" }
+          ],
+          fullDialogue: "Neither Tom nor Amy wants to go roller-skating today."
+        },
+
+        // ===== LEVEL 2 (5 Questions) =====
+        {
+          id: "L2-1",
+          level: 2,
+          speaker: "Amy",
+          speech: "I like neither indoor games nor watching TV.",
+          cards: [
+            { icon: "🧺", title: "go on a picnic", tag: "💡 戶外野餐建議", tagCls: "tag-choice", face: "🌳" }
+          ],
+          instruction: "點擊下方單字積木塊，拼出正確的「Shall we ...?」建議問句：",
+          sentence: "提示：提出『我們去野餐好嗎？』的建議",
+          tiles: ["Shall", "we", "go", "going", "went", "on", "a", "picnic"],
+          answer: ["Shall", "we", "go", "on", "a", "picnic"],
+          badVerbs: ["going", "went"],
+          fullDialogue: "I like neither indoor games nor watching TV. Shall we go on a picnic?"
+        },
+        {
+          id: "L2-2",
+          level: 2,
+          speaker: "Tom",
+          speech: "It's too hot outside. I want neither hiking nor running.",
+          cards: [
+            { icon: "🚀", title: "Space Museum", tag: "💡 參觀博物館", tagCls: "tag-choice", face: "🏛️" }
+          ],
+          instruction: "點擊單字積木塊，拼出『我們去參觀太空館好嗎？』：",
+          sentence: "提示：注意 Shall we 後面動詞的形式！",
+          tiles: ["Shall", "we", "visit", "visiting", "visited", "the", "Space Museum"],
+          answer: ["Shall", "we", "visit", "the", "Space Museum"],
+          badVerbs: ["visiting", "visited"],
+          fullDialogue: "I want neither hiking nor running. Shall we visit the Space Museum?"
+        },
+        {
+          id: "L2-3",
+          level: 2,
+          speaker: "May",
+          speech: "I want neither spicy noodles nor fried chicken. I want fresh fruit!",
+          cards: [
+            { icon: "🍓", title: "make a fruit salad", tag: "💡 製作水果沙律", tagCls: "tag-choice", face: "🥗" }
+          ],
+          instruction: "點擊單字積木塊，拼出『我們一起做水果沙律好嗎？』：",
+          sentence: "提示：選出正確的原形動詞 (Base Form)！",
+          tiles: ["Shall", "we", "make", "making", "made", "a", "fruit", "salad"],
+          answer: ["Shall", "we", "make", "a", "fruit", "salad"],
+          badVerbs: ["making", "made"],
+          fullDialogue: "I want neither spicy noodles nor fried chicken. Shall we make a fruit salad?"
+        },
+        {
+          id: "L2-4",
+          level: 2,
+          speaker: "Ken",
+          speech: "Neither the bus nor the MTR goes straight to that park.",
+          cards: [
+            { icon: "🚲", title: "ride our bicycles", tag: "💡 踩單車前往", tagCls: "tag-choice", face: "🌳" }
+          ],
+          instruction: "點擊單字積木塊，拼出『我們踩單車去那裡好嗎？』：",
+          sentence: "提示：Shall we + 原形動詞 ...?",
+          tiles: ["Shall", "we", "ride", "riding", "rode", "our", "bicycles", "there"],
+          answer: ["Shall", "we", "ride", "our", "bicycles", "there"],
+          badVerbs: ["riding", "rode"],
+          fullDialogue: "Neither the bus nor the MTR goes straight to that park. Shall we ride our bicycles there?"
+        },
+        {
+          id: "L2-5",
+          level: 2,
+          speaker: "Amy",
+          speech: "We have free time this Sunday. Let's do something kind!",
+          cards: [
+            { icon: "🐶", title: "animal shelter", tag: "💡 義工服務", tagCls: "tag-choice", face: "❤️" }
+          ],
+          instruction: "點擊單字積木塊，拼出『我們去動物收容所幫忙好嗎？』：",
+          sentence: "提示：注意不可誤選 -ing 或過去式動詞！",
+          tiles: ["Shall", "we", "help", "helping", "helped", "at", "the", "animal shelter"],
+          answer: ["Shall", "we", "help", "at", "the", "animal shelter"],
+          badVerbs: ["helping", "helped"],
+          fullDialogue: "We have free time this Sunday. Shall we help at the animal shelter?"
+        },
+
+        // ===== LEVEL 3 (5 Questions) =====
+        {
+          id: "L3-1",
+          level: 3,
+          constraints: [
+            { name: "Ken", avatar: "Ken", text: "\"I don't have much money.\"" },
+            { name: "May", avatar: "May", text: "\"I don't like outdoor sports.\"" }
+          ],
+          cards: [
+            { id: "c1", icon: "🎢", title: "Theme Park", tags: ["$350 Expensive", "Outdoor"], ok: false, reason: "Theme Park 收費 $350 太貴了，Ken 說沒有太多錢喔！" },
+            { id: "c2", icon: "⚽", title: "Play Football", tags: ["Free", "Outdoor Sport"], ok: false, reason: "踢足球是戶外運動，May 說不喜歡戶外運動喔！" },
+            { id: "c3", icon: "🎮", title: "Game Centre", tags: ["$200 Expensive", "Indoor"], ok: false, reason: "Game Centre 需要 $200，不符合 Ken 省錢的條件喔！" },
+            { id: "c4", icon: "🏛️", title: "History Museum", tags: ["Free 免費", "Indoor 室內"], ok: true }
+          ],
+          summaryParts: [
+            "We can ",
+            { blank: 0 },
+            " go to the expensive theme park ",
+            { blank: 1 },
+            " play football. ",
+            { blank: 2 },
+            " the free History Museum?"
+          ],
+          chips: ["neither", "nor", "either", "or", "Shall we visit", "Shall we visiting"],
+          expected: ["neither", "nor", "Shall we visit"],
+          fullDialogue: "We can neither go to the expensive theme park nor play football. Shall we visit the free History Museum?"
+        },
+        {
+          id: "L3-2",
+          level: 3,
+          constraints: [
+            { name: "Tom", avatar: "Tom", text: "\"It is raining heavily outside!\"" },
+            { name: "Amy", avatar: "Amy", text: "\"I don't like noisy places.\"" }
+          ],
+          cards: [
+            { id: "c1", icon: "🏖️", title: "Beach Picnic", tags: ["Outdoor 戶外", "Wet in rain"], ok: false, reason: "外面正在下大雨，不能去沙灘野餐喔！" },
+            { id: "c2", icon: "🎤", title: "Pop Concert", tags: ["Indoor", "Very Noisy 很吵"], ok: false, reason: "演唱會太吵了，Amy 不喜歡吵鬧的地方喔！" },
+            { id: "c3", icon: "📚", title: "Central Library", tags: ["Indoor 室內", "Quiet 安靜"], ok: true },
+            { id: "c4", icon: "🥾", title: "Mountain Hike", tags: ["Outdoor 戶外", "Muddy"], ok: false, reason: "下雨天去行山太危險也不適合 Tom 的條件喔！" }
+          ],
+          summaryParts: [
+            "We can ",
+            { blank: 0 },
+            " go on a beach picnic ",
+            { blank: 1 },
+            " go to a noisy concert. ",
+            { blank: 2 },
+            " books in the library?"
+          ],
+          chips: ["neither", "nor", "either", "or", "Shall we read", "Shall we reading"],
+          expected: ["neither", "nor", "Shall we read"],
+          fullDialogue: "We can neither go on a beach picnic nor go to a noisy concert. Shall we read books in the library?"
+        },
+        {
+          id: "L3-3",
+          level: 3,
+          constraints: [
+            { name: "Ken", avatar: "Ken", text: "\"I can't swim at all!\"" },
+            { name: "Amy", avatar: "Amy", text: "\"I don't want to walk too much.\"" }
+          ],
+          cards: [
+            { id: "c1", icon: "🏊", title: "Swimming Pool", tags: ["Water Sport 水上運動"], ok: false, reason: "Ken 不會游泳，不能選水上運動喔！" },
+            { id: "c2", icon: "🥾", title: "Long Trail Hike", tags: ["Lots of Walking 大量步行"], ok: false, reason: "長途行山要走很多路，Amy 不想走太多路喔！" },
+            { id: "c3", icon: "🛶", title: "Sea Kayaking", tags: ["Water Sport 水上運動"], ok: false, reason: "獨木舟是水上活動，不會游泳的 Ken 不適合喔！" },
+            { id: "c4", icon: "🎨", title: "Art Workshop", tags: ["No Water", "Sit & Paint 坐著畫畫"], ok: true }
+          ],
+          summaryParts: [
+            "We can ",
+            { blank: 0 },
+            " go swimming ",
+            { blank: 1 },
+            " go on a long hike. ",
+            { blank: 2 },
+            " the art workshop?"
+          ],
+          chips: ["neither", "nor", "either", "or", "Shall we join", "Shall we joined"],
+          expected: ["neither", "nor", "Shall we join"],
+          fullDialogue: "We can neither go swimming nor go on a long hike. Shall we join the art workshop?"
+        },
+        {
+          id: "L3-4",
+          level: 3,
+          constraints: [
+            { name: "Tom", avatar: "Tom", text: "\"We only have 1 hour before dinner!\"" },
+            { name: "May", avatar: "May", text: "\"Let's stay indoors because it's raining.\"" }
+          ],
+          cards: [
+            { id: "c1", icon: "🏝️", title: "Outlying Island", tags: ["Takes 4 Hours 需時4小時"], ok: false, reason: "去離島要花 4 小時，Tom 說晚飯前只有 1 小時喔！" },
+            { id: "c2", icon: "🏠", title: "Film / Board Games", tags: ["Indoor 室內", "Quick 1 Hour"], ok: true },
+            { id: "c3", icon: "🏕️", title: "Camping Trip", tags: ["Outdoor 戶外", "Overnight"], ok: false, reason: "露營是戶外活動且時間太長，不符合兩人的條件喔！" },
+            { id: "c4", icon: "🎢", title: "Far Theme Park", tags: ["Takes All Day 需時整天"], ok: false, reason: "去主題樂園要花一整天，時間不夠喔！" }
+          ],
+          summaryParts: [
+            "We have only one hour, so we can ",
+            { blank: 0 },
+            " watch a film ",
+            { blank: 1 },
+            " play board games. ",
+            { blank: 2 },
+            " at home?"
+          ],
+          chips: ["either", "or", "neither", "nor", "Shall we stay", "Shall we staying"],
+          expected: ["either", "or", "Shall we stay"],
+          fullDialogue: "We have only one hour, so we can either watch a film or play board games. Shall we stay at home?"
+        },
+        {
+          id: "L3-5",
+          level: 3,
+          constraints: [
+            { name: "Amy", avatar: "Amy", text: "\"I must not eat seafood.\"" },
+            { name: "Ken", avatar: "Ken", text: "\"I can't eat spicy food.\"" }
+          ],
+          cards: [
+            { id: "c1", icon: "🦐", title: "Seafood Buffet", tags: ["Contains Seafood 含海鮮"], ok: false, reason: "海鮮自助餐含有海鮮，Amy 不能吃海鮮喔！" },
+            { id: "c2", icon: "🌶️", title: "Spicy Noodles", tags: ["Very Spicy 很辣"], ok: false, reason: "辣麵太辣了，Ken 不能吃辣喔！" },
+            { id: "c3", icon: "🍝", title: "Pasta & Pizza Cafe", tags: ["No Seafood", "Not Spicy 不辣"], ok: true },
+            { id: "c4", icon: "🍛", title: "Hot Curry House", tags: ["Very Spicy 很辣"], ok: false, reason: "辣咖哩太辣了，不符合 Ken 的條件喔！" }
+          ],
+          summaryParts: [
+            "We can eat ",
+            { blank: 0 },
+            " seafood ",
+            { blank: 1 },
+            " spicy food. ",
+            { blank: 2 },
+            " pasta or pizza?"
+          ],
+          chips: ["neither", "nor", "either", "or", "Shall we have", "Shall we having"],
+          expected: ["neither", "nor", "Shall we have"],
+          fullDialogue: "We can eat neither seafood nor spicy food. Shall we have pasta or pizza?"
+        }
+      ];
+
+      // ---------- Game State ----------
+      let queue = [];
+      let currentIdx = 0;
+      let score = 0;
+      let firstTryCount = 0;
+      let mistakeIds = new Set();
+      let isReviewMode = false;
+      let currentHadMistake = false;
+      let currentResolved = false;
+
+      // Level 2 & Level 3 interactive state
+      let l2Selected = []; // indices in current question's tiles
+      let l3StepAOk = false;
+      let l3Blanks = [null, null, null];
+
+      // ---------- DOM Refs ----------
+      const screenStart = document.getElementById("screenStart");
+      const screenPlay = document.getElementById("screenPlay");
+      const screenSummary = document.getElementById("screenSummary");
+      const doctorBox = document.getElementById("doctorBox");
+      const doctorMsg = document.getElementById("doctorMsg");
+      const successBox = document.getElementById("successBox");
+
+      function updateStatusUI() {
+        const q = queue[currentIdx];
+        const total = queue.length;
+        const pct = ((currentIdx + (currentResolved ? 1 : 0)) / total) * 100;
+        document.getElementById("progressFill").style.width = `${pct}%`;
+        document.getElementById("progressText").textContent = `${currentIdx + 1} / ${total}`;
+        document.getElementById("scorePill").textContent = `⭐ ${score} 分`;
+
+        const p1 = document.getElementById("pillL1");
+        const p2 = document.getElementById("pillL2");
+        const p3 = document.getElementById("pillL3");
+        [p1, p2, p3].forEach((p) => p.classList.remove("active", "done"));
+
+        if (!isReviewMode && q) {
+          if (q.level === 1) p1.classList.add("active");
+          if (q.level === 2) { p1.classList.add("done"); p2.classList.add("active"); }
+          if (q.level === 3) { p1.classList.add("done"); p2.classList.add("done"); p3.classList.add("active"); }
+        }
+      }
+
+      function showDoctor(msg) {
+        currentHadMistake = true;
+        mistakeIds.add(queue[currentIdx].id);
+        doctorMsg.textContent = msg;
+        doctorBox.classList.remove("hidden");
+        playChime(false);
+      }
+
+      function hideDoctor() {
+        doctorBox.classList.add("hidden");
+      }
+
+      function markSuccess(dialogueText) {
+        currentResolved = true;
+        hideDoctor();
+        if (!currentHadMistake) {
+          firstTryCount += 1;
+          score += 10;
+        } else {
+          score += 5;
+        }
+        updateStatusUI();
+        document.getElementById("successTitle").textContent =
+          currentHadMistake ? "👍 修正成功！掌握這個規則了！" : "🌟 Perfect! 一次答對 (+10 分)";
+        document.getElementById("successDialogue").textContent = dialogueText;
+        successBox.classList.remove("hidden");
+        document.getElementById("btnNext").textContent =
+          currentIdx + 1 >= queue.length
+            ? (isReviewMode ? "完成錯題特訓 🎉" : "查看成績結算 🎉")
+            : "下一題 ➜";
+        playChime(true);
+        if (autoSpeak) {
+          setTimeout(() => speakDialogue(dialogueText), 250);
+        }
+      }
+
+      function startSession(reviewMode = false) {
+        isReviewMode = reviewMode;
+        if (reviewMode) {
+          queue = questions.filter((q) => mistakeIds.has(q.id));
+          mistakeIds = new Set();
+        } else {
+          queue = questions.slice();
+          score = 0;
+          firstTryCount = 0;
+          mistakeIds = new Set();
+        }
+        currentIdx = 0;
+        screenStart.classList.add("hidden");
+        screenSummary.classList.add("hidden");
+        screenPlay.classList.remove("hidden");
+        renderQuestion();
+      }
+
+      function renderQuestion() {
+        const q = queue[currentIdx];
+        currentHadMistake = false;
+        currentResolved = false;
+        hideDoctor();
+        successBox.classList.add("hidden");
+
+        const levelNames = {
+          1: "Level 1 • 情緒與喜好判斷 (either...or / neither...nor)",
+          2: "Level 2 • 提出建議接龍 (Shall we...? 句型重組)",
+          3: "Level 3 • 終極行程配對挑戰 (綜合應用)"
+        };
+
+        const badge = document.getElementById("levelBadge");
+        badge.textContent = (isReviewMode ? "🩺 錯題特訓 • " : "") + levelNames[q.level];
+        badge.className = "level-badge" + (isReviewMode ? " review-badge" : "");
+
+        const sameLevelIdx = queue.filter((x, idx) => idx <= currentIdx && x.level === q.level).length;
+        const sameLevelTotal = queue.filter((x) => x.level === q.level).length;
+        document.getElementById("qNumLabel").textContent =
+          isReviewMode ? `待溫習第 ${currentIdx + 1} / ${queue.length} 題` : `本關第 ${sameLevelIdx} / ${sameLevelTotal} 題`;
+
+        updateStatusUI();
+
+        document.getElementById("areaL1").classList.toggle("hidden", q.level !== 1);
+        document.getElementById("areaL2").classList.toggle("hidden", q.level !== 2);
+        document.getElementById("areaL3StepB").classList.add("hidden");
+
+        if (q.level === 1 || q.level === 2) {
+          document.getElementById("dialogueRow").classList.remove("hidden");
+          document.getElementById("l3Constraints").classList.add("hidden");
+          document.getElementById("charAvatar").innerHTML = avatars[q.speaker];
+          document.getElementById("charName").textContent = q.speaker;
+          document.getElementById("charSpeech").textContent = q.speech;
+
+          const cardsEl = document.getElementById("activityCards");
+          cardsEl.innerHTML = q.cards
+            .map(
+              (c) => `
+              <div class="activity-card">
+                <div class="act-icon">${c.icon}</div>
+                <div class="act-info">
+                  <div class="act-title">${c.title}</div>
+                  <div class="act-tags"><span class="tag ${c.tagCls}">${c.tag}</span></div>
+                </div>
+                <div class="mood-face">${c.face}</div>
+              </div>`
+            )
+            .join("");
+
+          document.getElementById("promptInstruction").textContent = q.instruction;
+          document.getElementById("promptSentence").textContent = q.sentence;
+
+          if (q.level === 1) renderL1(q);
+          else renderL2(q);
+        } else {
+          renderL3(q);
+        }
+      }
+
+      // ---------- Level 1 Renderer ----------
+      function renderL1(q) {
+        const list = document.getElementById("l1Options");
+        list.innerHTML = "";
+        const letters = ["A", "B", "C", "D"];
+        q.options.forEach((opt, i) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-btn";
+          btn.innerHTML = `<span class="opt-letter">${letters[i]}</span><span>${opt.text}</span>`;
+          btn.addEventListener("click", () => {
+            if (currentResolved) return;
+            if (opt.ok) {
+              btn.classList.add("is-correct");
+              list.querySelectorAll("button").forEach((b) => (b.disabled = true));
+              markSuccess(q.fullDialogue);
+            } else {
+              btn.classList.add("is-wrong");
+              btn.disabled = true;
+              showDoctor(opt.doctor);
+            }
+          });
+          list.appendChild(btn);
+        });
+      }
+
+      // ---------- Level 2 Renderer ----------
+      function shuffleIndices(n) {
+        const arr = Array.from({ length: n }, (_, i) => i);
+        for (let i = n - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+      }
+
+      let l2ShuffledOrder = [];
+
+      function renderL2(q) {
+        l2Selected = [];
+        l2ShuffledOrder = shuffleIndices(q.tiles.length);
+        drawL2(q);
+      }
+
+      function drawL2(q) {
+        const tray = document.getElementById("l2Tray");
+        tray.innerHTML = "";
+
+        if (l2Selected.length === 0) {
+          const ph = document.createElement("span");
+          ph.className = "tray-placeholder";
+          ph.textContent = "請依序點擊下方單字積木拼出問句…";
+          tray.appendChild(ph);
+        } else {
+          l2Selected.forEach((tileIdx, pos) => {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.className = "word-tile in-tray";
+            b.textContent = q.tiles[tileIdx];
+            b.disabled = currentResolved;
+            b.addEventListener("click", () => {
+              if (currentResolved) return;
+              l2Selected.splice(pos, 1);
+              hideDoctor();
+              drawL2(q);
+            });
+            tray.appendChild(b);
+          });
+        }
+
+        const qm = document.createElement("span");
+        qm.className = "qmark-fixed";
+        qm.textContent = "?";
+        tray.appendChild(qm);
+
+        const bank = document.getElementById("l2Bank");
+        bank.innerHTML = "";
+        l2ShuffledOrder.forEach((tileIdx) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "word-tile" + (l2Selected.includes(tileIdx) ? " used" : "");
+          b.textContent = q.tiles[tileIdx];
+          b.disabled = currentResolved || l2Selected.includes(tileIdx);
+          b.addEventListener("click", () => {
+            if (currentResolved) return;
+            l2Selected.push(tileIdx);
+            hideDoctor();
+            drawL2(q);
+          });
+          bank.appendChild(b);
+        });
+      }
+
+      document.getElementById("btnL2Clear").addEventListener("click", () => {
+        if (currentResolved) return;
+        l2Selected = [];
+        hideDoctor();
+        drawL2(queue[currentIdx]);
+      });
+
+      document.getElementById("btnL2Check").addEventListener("click", () => {
+        if (currentResolved) return;
+        const q = queue[currentIdx];
+        const built = l2Selected.map((idx) => q.tiles[idx]);
+        if (built.length === 0) {
+          showDoctor("請先點擊下方單字積木來組成句子！");
+          return;
+        }
+        const usedBadVerb = built.find((w) => q.badVerbs.includes(w));
+        if (usedBadVerb) {
+          showDoctor(`留意你選了「${usedBadVerb}」！Shall we 後面要接原形動詞（Base Form），不能用 -ing 或過去式喔！`);
+          return;
+        }
+        if (built[0] !== "Shall" || built[1] !== "we") {
+          showDoctor("提出建議的問句要用「Shall we ...?」開頭喔！");
+          return;
+        }
+        if (built.join(" ") === q.answer.join(" ")) {
+          currentResolved = true;
+          drawL2(q);
+          markSuccess(q.fullDialogue);
+        } else {
+          showDoctor("詞序還差一點點！檢查看看：Shall we + 原形動詞 + 地點／活動？");
+        }
+      });
+
+      // ---------- Level 3 Renderer ----------
+      function renderL3(q) {
+        l3StepAOk = false;
+        l3Blanks = [null, null, null];
+
+        document.getElementById("dialogueRow").classList.add("hidden");
+        const conEl = document.getElementById("l3Constraints");
+        conEl.classList.remove("hidden");
+        conEl.innerHTML = q.constraints
+          .map(
+            (c) => `
+            <div class="constraint-card">
+              <div class="avatar" style="width:52px; height:52px;">${avatars[c.avatar]}</div>
+              <div>
+                <div class="speaker-name">${c.name} 的限制條件</div>
+                <div style="font-weight:800; font-size:15px;">${c.text}</div>
+              </div>
+            </div>`
+          )
+          .join("");
+
+        document.getElementById("promptInstruction").textContent = "Step 1：先選出唯一符合兩位朋友條件的活動卡片！";
+        document.getElementById("promptSentence").textContent = "請點擊下方 4 張活動卡中唯一合適的選項：";
+
+        const cardsEl = document.getElementById("activityCards");
+        cardsEl.innerHTML = "";
+        q.cards.forEach((c) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "activity-card selectable";
+          btn.innerHTML = `
+            <div class="act-icon">${c.icon}</div>
+            <div class="act-info">
+              <div class="act-title">${c.title}</div>
+              <div class="act-tags">${c.tags.map((t) => `<span class="tag">${t}</span>`).join("")}</div>
+            </div>
+          `;
+          btn.addEventListener("click", () => {
+            if (l3StepAOk || currentResolved) return;
+            if (c.ok) {
+              l3StepAOk = true;
+              btn.classList.add("selected-ok");
+              cardsEl.querySelectorAll("button").forEach((b) => (b.disabled = true));
+              hideDoctor();
+              playChime(true);
+              showL3StepB(q);
+            } else {
+              btn.classList.add("selected-bad");
+              btn.disabled = true;
+              showDoctor(c.reason);
+            }
+          });
+          cardsEl.appendChild(btn);
+        });
+      }
+
+      function showL3StepB(q) {
+        document.getElementById("promptInstruction").textContent = "Step 2：太好了！現在請點擊下方詞塊，補全總結句子：";
+        document.getElementById("areaL3StepB").classList.remove("hidden");
+        drawL3StepB(q);
+      }
+
+      function drawL3StepB(q) {
+        const sentEl = document.getElementById("promptSentence");
+        sentEl.innerHTML = "";
+        q.summaryParts.forEach((part) => {
+          if (typeof part === "string") {
+            sentEl.appendChild(document.createTextNode(part));
+          } else {
+            const bIdx = part.blank;
+            const slotBtn = document.createElement("button");
+            slotBtn.type = "button";
+            slotBtn.className = "blank-slot" + (l3Blanks[bIdx] ? " filled" : "");
+            slotBtn.textContent = l3Blanks[bIdx] || `(${bIdx + 1})`;
+            slotBtn.disabled = currentResolved;
+            slotBtn.addEventListener("click", () => {
+              if (currentResolved || !l3Blanks[bIdx]) return;
+              l3Blanks[bIdx] = null;
+              hideDoctor();
+              drawL3StepB(q);
+            });
+            sentEl.appendChild(slotBtn);
+          }
+        });
+
+        const bank = document.getElementById("l3Bank");
+        bank.innerHTML = "";
+        q.chips.forEach((chipText) => {
+          const isUsed = l3Blanks.includes(chipText);
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "word-tile" + (isUsed ? " used" : "");
+          b.textContent = chipText;
+          b.disabled = currentResolved || isUsed;
+          b.addEventListener("click", () => {
+            if (currentResolved) return;
+            const emptyIdx = l3Blanks.findIndex((v) => v === null);
+            if (emptyIdx === -1) return;
+            l3Blanks[emptyIdx] = chipText;
+            hideDoctor();
+            drawL3StepB(q);
+          });
+          bank.appendChild(b);
+        });
+      }
+
+      document.getElementById("btnL3Clear").addEventListener("click", () => {
+        if (currentResolved) return;
+        l3Blanks = [null, null, null];
+        hideDoctor();
+        drawL3StepB(queue[currentIdx]);
+      });
+
+      document.getElementById("btnL3Check").addEventListener("click", () => {
+        if (currentResolved) return;
+        const q = queue[currentIdx];
+        if (l3Blanks.includes(null)) {
+          showDoctor("請先填滿所有 3 個空格再檢查答案喔！");
+          return;
+        }
+        if (l3Blanks[0] === "neither" && l3Blanks[1] === "or") {
+          showDoctor("小心！neither 的好朋友是 nor，不是 or 喔！");
+          return;
+        }
+        if (l3Blanks[0] === "either" && l3Blanks[1] === "nor") {
+          showDoctor("小心！either 必須配搭 or，不可以配搭 nor 喔！");
+          return;
+        }
+        if (/ing$|ed$/.test(l3Blanks[2])) {
+          showDoctor("Shall we 後面要接原形動詞（Base Form），不可加 -ing 或過去式喔！");
+          return;
+        }
+        if (l3Blanks.every((val, i) => val === q.expected[i])) {
+          currentResolved = true;
+          drawL3StepB(q);
+          markSuccess(q.fullDialogue);
+        } else {
+          showDoctor("再檢查看看句意：兩者皆不行用 neither ... nor；二選一用 either ... or！");
+        }
+      });
+
+      // ---------- Navigation & Summary ----------
+      document.getElementById("btnNext").addEventListener("click", () => {
+        currentIdx += 1;
+        if (currentIdx >= queue.length) {
+          showSummary();
+        } else {
+          renderQuestion();
+        }
+      });
+
+      function showSummary() {
+        screenPlay.classList.add("hidden");
+        screenSummary.classList.remove("hidden");
+        document.getElementById("progressFill").style.width = "100%";
+
+        if (isReviewMode) {
+          const remaining = mistakeIds.size;
+          document.getElementById("summaryStars").textContent = remaining === 0 ? "🏆⭐⭐⭐" : "💪⭐⭐";
+          document.getElementById("summaryHeadline").textContent =
+            remaining === 0 ? "錯題特訓全部掌握！" : "繼續加油，再溫習剩餘錯題！";
+          document.getElementById("summarySub").textContent =
+            remaining === 0
+              ? "你已經把所有錯題都修正到一次答對了！"
+              : `還有 ${remaining} 題出現過失誤，點擊下方按鈕再特訓一次！`;
+          document.getElementById("statScore").textContent = score;
+          document.getElementById("statFirstTry").textContent = `${queue.length - remaining} / ${queue.length}`;
+          document.getElementById("statMistakes").textContent = remaining;
+          document.getElementById("btnReviewMistakes").classList.toggle("hidden", remaining === 0);
+          return;
+        }
+
+        const stars = firstTryCount >= 13 ? "⭐⭐⭐" : firstTryCount >= 8 ? "⭐⭐" : "⭐";
+        document.getElementById("summaryStars").textContent = stars;
+        document.getElementById("summaryHeadline").textContent =
+          firstTryCount >= 13 ? "文法大師！太優秀了！" :
+          firstTryCount >= 8 ? "表現不錯！繼續努力！" : "完成挑戰！一起溫習錯題吧！";
+        document.getElementById("summarySub").textContent =
+          mistakeIds.size === 0
+            ? "15 題全數一次答對，完美規劃週末行程！"
+            : `你有 ${mistakeIds.size} 題曾出現失誤，點擊「錯題特訓」重做直到完全掌握！`;
+
+        document.getElementById("statScore").textContent = score;
+        document.getElementById("statFirstTry").textContent = `${firstTryCount} / 15`;
+        document.getElementById("statMistakes").textContent = mistakeIds.size;
+        document.getElementById("btnReviewMistakes").classList.toggle("hidden", mistakeIds.size === 0);
+        playChime(true);
+      }
+
+      // ---------- Buttons & Modals ----------
+      document.getElementById("btnStartGame").addEventListener("click", () => startSession(false));
+      document.getElementById("btnPlayAgain").addEventListener("click", () => startSession(false));
+      document.getElementById("btnReviewMistakes").addEventListener("click", () => startSession(true));
+
+      document.getElementById("btnListenAgain").addEventListener("click", () => {
+        speakDialogue(queue[currentIdx].fullDialogue);
+      });
+
+      document.getElementById("btnAccent").addEventListener("click", (e) => {
+        speechAccent = speechAccent === "en-GB" ? "en-US" : "en-GB";
+        e.currentTarget.textContent = speechAccent === "en-GB" ? "🇬🇧 英語：en-GB" : "🇺🇸 英語：en-US";
+      });
+
+      document.getElementById("btnAutoSpeak").addEventListener("click", (e) => {
+        autoSpeak = !autoSpeak;
+        e.currentTarget.textContent = autoSpeak ? "🔊 自動朗讀：開" : "🔇 自動朗讀：關";
+      });
+
+      document.getElementById("btnRules").addEventListener("click", () => {
+        document.getElementById("rulesModal").classList.remove("hidden");
+      });
+
+      document.getElementById("btnCloseRules").addEventListener("click", () => {
+        document.getElementById("rulesModal").classList.add("hidden");
+      });
+
+      document.getElementById("rulesModal").addEventListener("click", (e) => {
+        if (e.target === e.currentTarget) e.currentTarget.classList.add("hidden");
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>英語互動教學遊戲樂園 · Teaching Games Hub</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --ink-muted: #475569;
+      --border: #cbd5e1;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-soft: #dbeafe;
+      --mint: #10b981;
+      --mint-dark: #059669;
+      --mint-soft: #d1fae5;
+      --amber: #f59e0b;
+      --amber-soft: #fef3c7;
+      --purple: #7c3aed;
+      --purple-soft: #ede9fe;
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.08);
+      --font-sans: "Nunito", "PingFang HK", "Microsoft JhengHei", "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      background: linear-gradient(155deg, #e0f2fe 0%, #f8fafc 45%, #fef9c3 100%);
+      background-attachment: fixed;
+      color: var(--ink);
+      min-height: 100vh;
+      touch-action: manipulation;
+    }
+
+    /* Top Navbar */
+    .navbar {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid #e2e8f0;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+    }
+
+    .brand-title {
+      font-size: 1.2rem;
+      font-weight: 900;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .brand-sub {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.92rem;
+      padding: 9px 16px;
+      min-height: 44px;
+      border-radius: 999px;
+      border: 2px solid #cbd5e1;
+      background: #fff;
+      color: var(--ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--primary);
+      background: #f8fafc;
+    }
+
+    /* Main Layout */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 55%, #0ea5e9 100%);
+      color: #fff;
+      border-radius: var(--radius-lg);
+      padding: 28px 28px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-copy {
+      max-width: 640px;
+      z-index: 1;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .hero h2 {
+      margin: 0 0 8px;
+      font-size: clamp(1.5rem, 3vw, 2.15rem);
+      font-weight: 900;
+      line-height: 1.25;
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 1.02rem;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 12px;
+      z-index: 1;
+      flex-wrap: wrap;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(6px);
+      border-radius: 18px;
+      padding: 14px 18px;
+      min-width: 118px;
+      text-align: center;
+    }
+
+    .stat-card .num {
+      font-size: 1.65rem;
+      font-weight: 900;
+      line-height: 1.1;
+    }
+
+    .stat-card .lbl {
+      font-size: 0.82rem;
+      font-weight: 700;
+      opacity: 0.9;
+      margin-top: 4px;
+    }
+
+    /* Filter & Search Toolbar */
+    .toolbar {
+      background: var(--surface);
+      border: 2px solid #e2e8f0;
+      border-radius: 20px;
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .filter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-chip {
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.92rem;
+      padding: 8px 15px;
+      min-height: 42px;
+      border-radius: 999px;
+      border: 2px solid #e2e8f0;
+      background: #f8fafc;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 6px 14px;
+      min-width: 240px;
+      flex: 1;
+      max-width: 340px;
+    }
+
+    .search-box input {
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--ink);
+      width: 100%;
+      outline: none;
+      min-height: 30px;
+    }
+
+    /* Games Grid */
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    .game-card {
+      background: var(--surface);
+      border: 2px solid #e2e8f0;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    .game-card:hover {
+      transform: translateY(-4px);
+      border-color: #93c5fd;
+      box-shadow: 0 16px 34px rgba(37, 99, 235, 0.13);
+    }
+
+    .card-cover {
+      padding: 20px 20px 16px;
+      color: #fff;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      position: relative;
+    }
+
+    .cover-blue { background: linear-gradient(135deg, #2563eb, #0ea5e9); }
+    .cover-purple { background: linear-gradient(135deg, #7c3aed, #ec4899); }
+    .cover-mint { background: linear-gradient(135deg, #059669, #10b981); }
+
+    .cover-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      flex-shrink: 0;
+    }
+
+    .cover-badge {
+      background: rgba(255, 255, 255, 0.92);
+      color: #0f172a;
+      font-size: 0.78rem;
+      font-weight: 900;
+      padding: 5px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .card-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 10px;
+    }
+
+    .card-unit {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.24rem;
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .card-desc {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--ink-muted);
+      line-height: 1.5;
+      flex: 1;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 4px 0;
+    }
+
+    .tag {
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #334155;
+    }
+
+    .tag.grammar {
+      background: var(--amber-soft);
+      color: #92400e;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.98rem;
+      border-radius: 14px;
+      min-height: 48px;
+      padding: 10px 16px;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: transform 0.1s ease, background 0.15s ease;
+      user-select: none;
+    }
+
+    .btn:active { transform: translateY(2px); }
+
+    .btn-play {
+      flex: 1;
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 0 var(--primary-dark);
+    }
+    .btn-play:hover { background: var(--primary-dark); }
+
+    .btn-ext {
+      background: #f8fafc;
+      color: var(--ink);
+      border: 2px solid #cbd5e1;
+    }
+    .btn-ext:hover { background: #e2e8f0; }
+
+    /* Teacher / Expandable Section */
+    .info-section {
+      background: var(--surface);
+      border: 2px solid #e2e8f0;
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .info-section summary {
+      font-weight: 900;
+      font-size: 1.05rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .info-section p, .info-section li {
+      color: var(--ink-muted);
+      font-size: 0.94rem;
+      line-height: 1.6;
+    }
+
+    code {
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-family: ui-monospace, Consolas, monospace;
+      color: #0f172a;
+      font-size: 0.88em;
+    }
+
+    /* Fullscreen Embedded Game Player Overlay */
+    .player-overlay {
+      position: fixed;
+      inset: 0;
+      background: #0f172a;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .player-bar {
+      background: #1e293b;
+      color: #fff;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid #334155;
+    }
+
+    .player-title {
+      font-weight: 800;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .player-controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .player-btn {
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 8px 14px;
+      min-height: 40px;
+      border-radius: 10px;
+      border: 1px solid #475569;
+      background: #334155;
+      color: #fff;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .player-btn.back {
+      background: var(--mint);
+      border-color: var(--mint-dark);
+    }
+
+    .player-frame {
+      flex: 1;
+      width: 100%;
+      border: none;
+      background: #fff;
+    }
+
+    /* Grammar Quick Reference Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 150;
+    }
+
+    .modal-card {
+      background: #fff;
+      border-radius: 24px;
+      max-width: 720px;
+      width: 100%;
+      max-height: 86vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: 0 24px 48px rgba(0,0,0,0.22);
+    }
+
+    .grammar-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .g-box {
+      border-radius: 16px;
+      padding: 14px;
+      border: 2px solid transparent;
+    }
+    .g-box.b { background: #eff6ff; border-color: #93c5fd; }
+    .g-box.g { background: #ecfdf5; border-color: #6ee7b7; }
+    .g-box.o { background: #fff7ed; border-color: #fdba74; }
+    .g-box h4 { margin: 0 0 6px; font-size: 1rem; }
+    .g-box p { margin: 0; font-size: 0.9rem; line-height: 1.45; color: #334155; }
+
+    .hidden { display: none !important; }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px 20px;
+      background: #fff;
+      border-radius: 20px;
+      border: 2px dashed #cbd5e1;
+      color: var(--ink-muted);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <div class="brand">
+        <div class="brand-logo">🎮</div>
+        <div>
+          <h1 class="brand-title">英語互動教學遊戲樂園</h1>
+          <p class="brand-sub">Primary English Interactive Learning Hub</p>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <button class="pill-btn" id="btnGrammarRef" type="button">📖 文法重點速查</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="hero-tag">📚 香港小學高年級 · Longman Elect 配合教材</span>
+        <h2>邊玩邊學英文文法，輕鬆掌握句型應用！</h2>
+        <p>
+          集中收錄所有課堂互動與自主練習網頁遊戲，支援 iPad 觸控操作、英語語音朗讀與即時糾錯提示，適合老師課堂投影或學生課後自學。
+        </p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-card">
+          <div class="num" id="statCount">3</div>
+          <div class="lbl">精選教學遊戲</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">P.5–6</div>
+          <div class="lbl">適用年級</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">100%</div>
+          <div class="lbl">無廣告離線可用</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filter & Search -->
+    <section class="toolbar" aria-label="篩選與搜尋遊戲">
+      <div class="filter-chips" id="filterChips">
+        <button class="filter-chip active" data-filter="all" type="button">🌟 全部遊戲</button>
+        <button class="filter-chip" data-filter="adventure" type="button">🗺️ 個人闖關練習</button>
+        <button class="filter-chip" data-filter="classroom" type="button">🏆 課堂分組競賽</button>
+      </div>
+      <label class="search-box">
+        <span>🔍</span>
+        <input type="search" id="searchInput" placeholder="搜尋遊戲、文法（如 neither, Shall we）..." />
+      </label>
+    </section>
+
+    <!-- Game Cards -->
+    <section class="games-grid" id="gamesGrid"></section>
+
+    <!-- Teacher Guide -->
+    <details class="info-section">
+      <summary>
+        <span>👩‍🏫 老師小幫手：如何部署給學生使用 / 新增更多遊戲？</span>
+        <span style="font-size:0.88rem;color:var(--primary);">點擊展開 ▾</span>
+      </summary>
+      <div style="margin-top:12px;">
+        <ol style="padding-left:20px;margin:0;">
+          <li><strong>單機或校內平台使用</strong>：直接雙擊本網站的 <code>index.html</code> 即可在瀏覽器開啟；若要給學生使用，可將整個 <code>teaching-games-hub</code> 資料夾上傳至校內網頁伺服器、Google Sites 或 GitHub Pages。</li>
+          <li><strong>Google Classroom 派發單一遊戲</strong>：<code>games/</code> 資料夾內的每一個 <code>.html</code> 遊戲都是完全獨立的單一檔案，您亦可將單一遊戲檔案直接上傳至 Google Classroom。</li>
+          <li><strong>新增新遊戲</strong>：將新的遊戲 <code>.html</code> 檔案放入 <code>games/</code> 資料夾，然後用記事本打開 <code>index.html</code>，在底部的 <code>GAMES</code> 清單加入一筆資料即可自動出現在遊戲大廳！</li>
+        </ol>
+      </div>
+    </details>
+  </main>
+
+  <!-- Embedded Game Player Overlay -->
+  <div class="player-overlay hidden" id="playerOverlay">
+    <div class="player-bar">
+      <div class="player-title">
+        <span id="playerIcon">🎮</span>
+        <span id="playerTitle">載入中...</span>
+      </div>
+      <div class="player-controls">
+        <a class="player-btn" id="playerExtLink" href="#" target="_blank" rel="noopener">↗ 新分頁開啟</a>
+        <button class="player-btn back" id="btnBackHub" type="button">🏠 返回遊戲大廳</button>
+      </div>
+    </div>
+    <iframe class="player-frame" id="playerFrame" title="教學遊戲視窗" allow="autoplay"></iframe>
+  </div>
+
+  <!-- Grammar Quick Reference Modal -->
+  <div class="modal-backdrop hidden" id="grammarModal">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+        <h3 style="margin:0;font-size:1.3rem;">📖 Unit 4 核心文法重點速查</h3>
+        <button class="pill-btn" id="btnCloseGrammar" type="button">✖ 關閉</button>
+      </div>
+      <div class="grammar-grid">
+        <div class="g-box b">
+          <h4>1. Shall we + 原形動詞...?</h4>
+          <p>提出建議的問句，後面接<strong>原形動詞 (Base Form)</strong>，不能加 <code>-ing</code> 或過去式。<br>例：<em>Shall we <u>go</u> to the theme park?</em></p>
+        </div>
+        <div class="g-box g">
+          <h4>2. either A or B（二選一）</h4>
+          <p>兩者皆可、任選其一，<code>either</code> 必須配對 <code>or</code>。<br>例：<em>We can visit <u>either</u> the Science Museum <u>or</u> the Space Museum.</em></p>
+        </div>
+        <div class="g-box o">
+          <h4>3. neither A nor B（兩者皆不）</h4>
+          <p>必須配對 <code>nor</code>（不是 <code>or</code>），且動詞保持<strong>肯定形式</strong>，避免雙重否定！<br>例：<em>I <u>like neither</u> hiking <u>nor</u> cycling.</em></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ============================================================
+       遊戲資料庫 (新增遊戲時只需在此陣列加入一筆物件)
+       ============================================================ */
+    const GAMES = [
+      {
+        id: "weekend-day-out",
+        title: "週末一日遊：文法大挑戰",
+        subtitle: "Weekend Day Out! Grammar Adventure",
+        unit: "Longman Elect P.5–P.6 · Making Suggestions & Choices",
+        category: "adventure",
+        coverClass: "cover-blue",
+        icon: "🎡",
+        badge: "⭐ 主打闖關 · 15題",
+        path: "games/weekend-day-out.html",
+        description: "包含 3 大關卡（情緒喜好判斷、Shall we 積木重組、終極行程配對），內建「文法小醫生」即時糾錯、英語語音朗讀與「錯題特訓」重做系統！",
+        grammarTags: ["Shall we + V", "either... or", "neither... nor"],
+        featureTags: ["🩺 文法小醫生", "🔊 en-GB/US 朗讀", "🔁 錯題特訓"]
+      },
+      {
+        id: "grammar-arcade",
+        title: "課堂小組對戰：Grammar Arcade",
+        subtitle: "Longman Elect Unit 4 — Classroom Arcade",
+        category: "classroom",
+        unit: "Longman Elect Unit 4 · 2–4 組課堂競賽",
+        coverClass: "cover-purple",
+        icon: "🏆",
+        badge: "👥 課堂分組專用",
+        path: "games/grammar-arcade.html",
+        description: "專為電子白板與課堂分組設計！支援 2–4 組即時加減分計分板，內含「情境挑戰賽 (15題)」、「句型過三關」及「說話大轉盤」三大互動模式。",
+        grammarTags: ["Shall we...?", "either... or", "neither... nor"],
+        featureTags: ["👥 2–4 組計分板", "⭕❌ 過三關", "🎲 說話轉盤"]
+      },
+      {
+        id: "weekend-trip-planner",
+        title: "週末一日遊大作戰",
+        subtitle: "Weekend Trip Planner",
+        unit: "Longman Elect P.5–P.6 · Unit 4",
+        category: "adventure",
+        coverClass: "cover-mint",
+        icon: "🎒",
+        badge: "🧭 自主練習挑戰",
+        path: "games/weekend-trip-planner.html",
+        description: "與朋友規劃週末行程！透過情境題目、字塊組句及條件配對填空，練習運用禮貌建議與二選一／兩者皆不句型，附自動英語朗讀。",
+        grammarTags: ["Shall we...?", "either... or", "neither... nor"],
+        featureTags: ["🔊 自動朗讀", "📖 文法小錦囊", "📱 iPad 觸控"]
+      }
+    ];
+
+    let activeFilter = "all";
+    let searchQuery = "";
+
+    const $grid = document.getElementById("gamesGrid");
+    const $statCount = document.getElementById("statCount");
+    const $playerOverlay = document.getElementById("playerOverlay");
+    const $playerFrame = document.getElementById("playerFrame");
+    const $playerTitle = document.getElementById("playerTitle");
+    const $playerIcon = document.getElementById("playerIcon");
+    const $playerExtLink = document.getElementById("playerExtLink");
+
+    function renderGames() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = GAMES.filter(g => {
+        const matchCat = activeFilter === "all" || g.category === activeFilter;
+        const haystack = [g.title, g.subtitle, g.unit, g.description, ...g.grammarTags, ...g.featureTags].join(" ").toLowerCase();
+        const matchSearch = !q || haystack.includes(q);
+        return matchCat && matchSearch;
+      });
+
+      $statCount.textContent = GAMES.length;
+
+      if (!filtered.length) {
+        $grid.innerHTML = `<div class="empty-state">找不到符合「${escapeHtml(searchQuery)}」的教學遊戲，請嘗試其他關鍵字或切換分類！</div>`;
+        return;
+      }
+
+      $grid.innerHTML = filtered.map(g => `
+        <article class="game-card">
+          <div class="card-cover ${g.coverClass}">
+            <div class="cover-icon">${g.icon}</div>
+            <span class="cover-badge">${g.badge}</span>
+          </div>
+          <div class="card-body">
+            <div class="card-unit">${g.unit}</div>
+            <h3 class="card-title">${g.title}</h3>
+            <p class="card-desc">${g.description}</p>
+            <div class="tag-list">
+              ${g.grammarTags.map(t => `<span class="tag grammar">${t}</span>`).join("")}
+              ${g.featureTags.map(t => `<span class="tag">${t}</span>`).join("")}
+            </div>
+            <div class="card-actions">
+              <button class="btn btn-play" type="button" onclick="openGame('${g.id}')">▶ 站內遊玩</button>
+              <a class="btn btn-ext" href="${g.path}" target="_blank" rel="noopener" title="在新分頁開啟">↗ 新分頁</a>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    function openGame(gameId) {
+      const game = GAMES.find(g => g.id === gameId);
+      if (!game) return;
+      $playerIcon.textContent = game.icon;
+      $playerTitle.textContent = game.title;
+      $playerExtLink.href = game.path;
+      $playerFrame.src = game.path;
+      $playerOverlay.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeGame() {
+      $playerOverlay.classList.add("hidden");
+      $playerFrame.src = "about:blank";
+      document.body.style.overflow = "";
+    }
+
+    /* Event Listeners */
+    document.getElementById("filterChips").addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-chip");
+      if (!btn) return;
+      activeFilter = btn.dataset.filter;
+      document.querySelectorAll(".filter-chip").forEach(c => c.classList.toggle("active", c === btn));
+      renderGames();
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderGames();
+    });
+
+    document.getElementById("btnBackHub").addEventListener("click", closeGame);
+
+    const $grammarModal = document.getElementById("grammarModal");
+    document.getElementById("btnGrammarRef").addEventListener("click", () => $grammarModal.classList.remove("hidden"));
+    document.getElementById("btnCloseGrammar").addEventListener("click", () => $grammarModal.classList.add("hidden"));
+    $grammarModal.addEventListener("click", (e) => {
+      if (e.target === $grammarModal) $grammarModal.classList.add("hidden");
+    });
+
+    renderGames();
+  </script>
+</body>
+</html>

@@ -1,0 +1,2244 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Weekend Day Out! 週末一日遊 · Longman Elect P.5-P.6 文法互動遊戲</title>
+  <style>
+    :root {
+      --bg-sky: #eef7ff;
+      --bg-card: #ffffff;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-soft: #dbeafe;
+      --secondary: #f59e0b;
+      --secondary-dark: #d97706;
+      --secondary-soft: #fef3c7;
+      --mint: #10b981;
+      --mint-dark: #059669;
+      --mint-soft: #d1fae5;
+      --coral: #ef4444;
+      --coral-dark: #dc2626;
+      --coral-soft: #fee2e2;
+      --purple: #7c3aed;
+      --purple-soft: #ede9fe;
+      --ink: #1e293b;
+      --ink-muted: #64748b;
+      --border: #cbd5e1;
+      --shadow-sm: 0 3px 0 rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 6px 0 rgba(15, 23, 42, 0.1), 0 12px 24px rgba(15, 23, 42, 0.08);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --font-sans: "Nunito", "PingFang HK", "Microsoft JhengHei", "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      background: linear-gradient(160deg, #e0f2fe 0%, #fef9c3 50%, #dcfce7 100%);
+      background-attachment: fixed;
+      color: var(--ink);
+      min-height: 100vh;
+      touch-action: manipulation;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 12px 14px 28px;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 920px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Top HUD Bar */
+    .hud-bar {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border: 2px solid #e2e8f0;
+      border-radius: 20px;
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hud-left, .hud-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .hud-chip {
+      border: 2px solid #cbd5e1;
+      background: #fff;
+      color: var(--ink);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 8px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
+      user-select: none;
+    }
+
+    .hud-chip:hover {
+      background: #f8fafc;
+      border-color: var(--primary);
+    }
+
+    .hud-chip:active {
+      transform: scale(0.97);
+    }
+
+    .hud-chip.active {
+      background: var(--secondary-soft);
+      border-color: var(--secondary);
+      color: #92400e;
+    }
+
+    .score-pill {
+      background: var(--secondary-soft);
+      border: 2px solid #fbbf24;
+      color: #92400e;
+      font-weight: 800;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .review-badge {
+      background: var(--coral-soft);
+      border: 2px solid var(--coral);
+      color: var(--coral-dark);
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+    }
+
+    /* Main Card */
+    .stage-card {
+      background: var(--bg-card);
+      border: 3px solid #e2e8f0;
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Progress Bar */
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .level-tag {
+      background: var(--purple-soft);
+      color: var(--purple);
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 14px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #3b82f6, #10b981);
+      border-radius: 999px;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .q-counter {
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    /* Start Screen */
+    .hero-banner {
+      text-align: center;
+      padding: 10px 8px 18px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--secondary-soft);
+      color: #92400e;
+      font-weight: 800;
+      font-size: 0.92rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 2px solid #fcd34d;
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      font-size: clamp(1.7rem, 3.6vw, 2.35rem);
+      font-weight: 900;
+      margin: 4px 0 8px;
+      color: #0f172a;
+      line-height: 1.2;
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--ink-muted);
+      margin: 0 auto 18px;
+      max-width: 660px;
+      line-height: 1.5;
+    }
+
+    .grammar-preview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin: 18px 0 22px;
+    }
+
+    .grammar-card {
+      border-radius: var(--radius-md);
+      padding: 16px;
+      text-align: left;
+      border: 2px solid transparent;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .grammar-card.blue { background: #eff6ff; border-color: #93c5fd; }
+    .grammar-card.green { background: #ecfdf5; border-color: #6ee7b7; }
+    .grammar-card.orange { background: #fff7ed; border-color: #fdba74; }
+
+    .grammar-card h3 {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 900;
+    }
+
+    .grammar-card p {
+      margin: 0;
+      font-size: 0.93rem;
+      line-height: 1.45;
+      color: #334155;
+    }
+
+    .example-box {
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .mini-speak-btn {
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 999px;
+      min-width: 36px;
+      height: 36px;
+      font-size: 1rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .mini-speak-btn:active { transform: scale(0.92); }
+
+    /* Big Primary / Action Buttons */
+    .btn {
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 1.05rem;
+      border: none;
+      border-radius: 16px;
+      padding: 14px 24px;
+      min-height: 52px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.15s ease;
+      user-select: none;
+    }
+
+    .btn:active {
+      transform: translateY(3px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 5px 0 var(--primary-dark);
+    }
+
+    .btn-primary:hover { background: #1d4ed8; }
+    .btn-primary:active { box-shadow: 0 2px 0 var(--primary-dark); }
+
+    .btn-mint {
+      background: var(--mint);
+      color: #fff;
+      box-shadow: 0 5px 0 var(--mint-dark);
+    }
+    .btn-mint:hover { background: #059669; }
+    .btn-mint:active { box-shadow: 0 2px 0 var(--mint-dark); }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: #fff;
+      box-shadow: 0 5px 0 var(--secondary-dark);
+    }
+    .btn-secondary:active { box-shadow: 0 2px 0 var(--secondary-dark); }
+
+    .btn-coral {
+      background: var(--coral);
+      color: #fff;
+      box-shadow: 0 5px 0 var(--coral-dark);
+    }
+    .btn-coral:active { box-shadow: 0 2px 0 var(--coral-dark); }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--ink);
+      border: 2px solid #cbd5e1;
+      box-shadow: 0 4px 0 #cbd5e1;
+    }
+    .btn-outline:hover { background: #f8fafc; border-color: #94a3b8; }
+    .btn-outline:active { box-shadow: 0 1px 0 #cbd5e1; }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .level-select-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    /* Dialogue Bubble */
+    .dialogue-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 20px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .avatar-wrap {
+      width: 64px;
+      height: 64px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: #dbeafe;
+      border: 3px solid #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .speech-content {
+      flex: 1;
+    }
+
+    .speaker-name {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 3px;
+    }
+
+    .speech-text {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.4;
+    }
+
+    .speech-zh {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    /* Level 1 Activity Reaction Cards */
+    .reaction-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .reaction-card {
+      background: #fff;
+      border: 3px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+      position: relative;
+    }
+
+    .reaction-card.like { border-color: #86efac; background: #f0fdf4; }
+    .reaction-card.dislike { border-color: #fca5a5; background: #fef2f2; }
+    .reaction-card.choice { border-color: #fcd34d; background: #fffbeb; }
+
+    .activity-icon-box {
+      width: 64px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.3rem;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+
+    .activity-label {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: #0f172a;
+    }
+
+    .emotion-badge {
+      font-size: 0.92rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .like .emotion-badge { background: #bbf7d0; color: #166534; }
+    .dislike .emotion-badge { background: #fecaca; color: #991b1b; }
+    .choice .emotion-badge { background: #fde68a; color: #92400e; }
+
+    /* Multiple Choice Options */
+    .prompt-instruction {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #334155;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .options-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: #ffffff;
+      border: 3px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 14px 18px;
+      min-height: 58px;
+      font-family: inherit;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #0f172a;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 4px 0 #e2e8f0;
+      transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+      user-select: none;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #f0f9ff;
+    }
+
+    .option-btn:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+
+    .option-letter {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      color: #334155;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 0.95rem;
+    }
+
+    .option-btn.correct {
+      border-color: var(--mint);
+      background: var(--mint-soft);
+      box-shadow: 0 4px 0 #6ee7b7;
+    }
+    .option-btn.correct .option-letter {
+      background: var(--mint);
+      color: #fff;
+    }
+
+    .option-btn.wrong {
+      border-color: var(--coral);
+      background: var(--coral-soft);
+      box-shadow: 0 4px 0 #fca5a5;
+      animation: shake 0.35s ease;
+    }
+    .option-btn.wrong .option-letter {
+      background: var(--coral);
+      color: #fff;
+    }
+
+    /* Level 2 Word Tile Builder */
+    .sentence-drop-zone {
+      min-height: 78px;
+      background: #f8fafc;
+      border: 3px dashed #94a3b8;
+      border-radius: 18px;
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .sentence-drop-zone.correct {
+      border-style: solid;
+      border-color: var(--mint);
+      background: var(--mint-soft);
+    }
+
+    .sentence-drop-zone.wrong {
+      border-style: solid;
+      border-color: var(--coral);
+      background: var(--coral-soft);
+      animation: shake 0.35s ease;
+    }
+
+    .q-mark-fixed {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--primary);
+      margin-left: auto;
+      padding: 0 8px;
+    }
+
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 14px;
+      background: #eff6ff;
+      border: 2px solid #bfdbfe;
+      border-radius: 18px;
+      min-height: 74px;
+      margin-bottom: 16px;
+      justify-content: center;
+    }
+
+    .word-tile {
+      font-family: inherit;
+      font-size: 1.08rem;
+      font-weight: 800;
+      padding: 11px 18px;
+      min-height: 48px;
+      border-radius: 14px;
+      border: 2px solid #93c5fd;
+      background: #ffffff;
+      color: #1e3a8a;
+      box-shadow: 0 4px 0 #93c5fd;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .word-tile:hover { background: #dbeafe; }
+    .word-tile:active { transform: translateY(3px); box-shadow: 0 1px 0 #93c5fd; }
+
+    .word-tile.placed {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary-dark);
+      box-shadow: 0 4px 0 var(--primary-dark);
+    }
+
+    .word-tile.used-placeholder {
+      opacity: 0.25;
+      pointer-events: none;
+      box-shadow: none;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: flex-end;
+      align-items: center;
+    }
+
+    /* Level 3 Constraints + 4 Activity Cards + Blanks */
+    .constraints-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .constraint-card {
+      background: #fefce8;
+      border: 2px solid #fde047;
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .activities-4-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .act4-card {
+      background: #ffffff;
+      border: 3px solid #cbd5e1;
+      border-radius: 18px;
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #e2e8f0;
+      transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+      font-family: inherit;
+      user-select: none;
+    }
+
+    .act4-card:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #f0f9ff;
+    }
+
+    .act4-card:active:not(:disabled) { transform: translateY(2px); }
+
+    .act4-card.correct {
+      border-color: var(--mint);
+      background: var(--mint-soft);
+      box-shadow: 0 4px 0 #6ee7b7;
+    }
+
+    .act4-card.wrong {
+      border-color: var(--coral);
+      background: var(--coral-soft);
+      animation: shake 0.35s ease;
+    }
+
+    .act4-card.dimmed {
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      justify-content: center;
+    }
+
+    .info-tag {
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: #f1f5f9;
+      color: #475569;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .summary-builder-box {
+      background: #f0fdf4;
+      border: 3px solid #86efac;
+      border-radius: 20px;
+      padding: 18px;
+      margin-top: 8px;
+    }
+
+    .summary-sentence {
+      font-size: 1.18rem;
+      font-weight: 700;
+      line-height: 2.1;
+      color: #0f172a;
+      margin-bottom: 14px;
+    }
+
+    .blank-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 96px;
+      height: 42px;
+      padding: 0 12px;
+      margin: 0 4px;
+      border-radius: 12px;
+      border: 3px dashed #3b82f6;
+      background: #fff;
+      color: var(--primary-dark);
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 900;
+      cursor: pointer;
+      vertical-align: middle;
+      transition: all 0.15s ease;
+    }
+
+    .blank-slot.active-slot {
+      border-style: solid;
+      border-color: var(--secondary);
+      background: var(--secondary-soft);
+      color: #92400e;
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.25);
+    }
+
+    .blank-slot.filled {
+      border-style: solid;
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .blank-slot.slot-correct {
+      border-style: solid;
+      border-color: var(--mint);
+      background: var(--mint);
+      color: #fff;
+    }
+
+    .blank-slot.slot-wrong {
+      border-style: solid;
+      border-color: var(--coral);
+      background: var(--coral-soft);
+      color: var(--coral-dark);
+    }
+
+    .blank-choices-tray {
+      background: #fff;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .blank-choice-chip {
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 800;
+      padding: 10px 18px;
+      min-height: 46px;
+      border-radius: 12px;
+      border: 2px solid #93c5fd;
+      background: #eff6ff;
+      color: #1e40af;
+      cursor: pointer;
+    }
+    .blank-choice-chip:hover { background: #dbeafe; }
+    .blank-choice-chip:active { transform: scale(0.96); }
+
+    /* Grammar Doctor & Success Feedback Banners */
+    .doctor-panel {
+      margin-top: 16px;
+      background: #fff1f2;
+      border: 3px solid #fda4af;
+      border-radius: 18px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      animation: popIn 0.22s ease-out;
+    }
+
+    .doctor-icon {
+      font-size: 2rem;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+
+    .doctor-title {
+      font-weight: 900;
+      font-size: 1.02rem;
+      color: #be123c;
+      margin-bottom: 4px;
+    }
+
+    .doctor-msg {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #4c0519;
+      line-height: 1.5;
+    }
+
+    .success-panel {
+      margin-top: 16px;
+      background: #ecfdf5;
+      border: 3px solid #34d399;
+      border-radius: 18px;
+      padding: 16px 18px;
+      animation: popIn 0.25s ease-out;
+    }
+
+    .success-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .success-title {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: #065f46;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .spoken-sentence-box {
+      background: #ffffff;
+      border: 2px solid #a7f3d0;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+
+    .kw-highlight {
+      background: #fef08a;
+      color: #854d0e;
+      padding: 2px 6px;
+      border-radius: 6px;
+      border-bottom: 3px solid #eab308;
+    }
+
+    .speaking-wave {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    .speaking-wave span {
+      display: inline-block;
+      width: 4px;
+      height: 14px;
+      background: var(--primary);
+      border-radius: 2px;
+      animation: wave 0.7s infinite ease-in-out;
+    }
+    .speaking-wave span:nth-child(2) { animation-delay: 0.15s; }
+    .speaking-wave span:nth-child(3) { animation-delay: 0.3s; }
+
+    /* Modal for Grammar Guide */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-card {
+      background: #fff;
+      border-radius: 24px;
+      max-width: 720px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: 0 24px 48px rgba(0,0,0,0.22);
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    /* End Screen / Stars */
+    .stars-row {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      font-size: 3.4rem;
+      margin: 10px 0;
+    }
+
+    .star-dim {
+      filter: grayscale(1);
+      opacity: 0.28;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .stat-box {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 1.7rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+    }
+
+    .stat-label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .hidden { display: none !important; }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-7px); }
+      50% { transform: translateX(7px); }
+      75% { transform: translateX(-5px); }
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(6px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes wave {
+      0%, 100% { transform: scaleY(0.5); }
+      50% { transform: scaleY(1.25); }
+    }
+
+    @media (max-width: 600px) {
+      .stage-card { padding: 16px 14px; }
+      .reaction-grid { gap: 10px; }
+      .dialogue-box { flex-direction: column; text-align: center; }
+      .action-row { justify-content: stretch; }
+      .action-row .btn { flex: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top HUD -->
+    <header class="hud-bar">
+      <div class="hud-left">
+        <button class="hud-chip" id="btnHome" title="回到首頁">🏠 主頁</button>
+        <div class="brand-pill">🎒 Weekend Day Out!</div>
+        <span class="review-badge hidden" id="reviewModeBadge">🩺 錯題特訓模式</span>
+      </div>
+      <div class="hud-right">
+        <div class="score-pill" id="scorePill">⭐ <span id="scoreValue">0</span> 分</div>
+        <button class="hud-chip" id="btnAccent" title="切換英語口音">🇬🇧 <span id="accentLabel">en-GB</span></button>
+        <button class="hud-chip" id="btnSfx" title="開啟或靜音音效">🔊 音效開</button>
+        <button class="hud-chip" id="btnGuide">📖 文法錦囊</button>
+      </div>
+    </header>
+
+    <!-- Main Dynamic Stage -->
+    <main class="stage-card" id="mainStage"></main>
+  </div>
+
+  <!-- Grammar Guide Modal -->
+  <div class="modal-backdrop hidden" id="guideModal">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h2 style="margin:0;font-size:1.35rem;">📖 Longman Elect 文法小錦囊</h2>
+        <button class="hud-chip" id="btnCloseGuide">✖ 關閉</button>
+      </div>
+      <div class="grammar-preview-grid" style="margin:10px 0 0;">
+        <div class="grammar-card blue">
+          <h3>1. Shall we + 原形動詞...?</h3>
+          <p>用於向朋友<strong>提出建議</strong>。切記：<code>Shall we</code> 後面一定要用<strong>原形動詞 (Base Form)</strong>，不可加 <code>-ing</code> 或用過去式！</p>
+          <div class="example-box">
+            <span>Shall we <u>go</u> to the theme park?</span>
+            <button class="mini-speak-btn" onclick="speakText('Shall we go to the theme park?')">🔊</button>
+          </div>
+        </div>
+        <div class="grammar-card green">
+          <h3>2. either A or B（二選一）</h3>
+          <p>表示「A 或 B <strong>兩者皆可 / 二選一</strong>」。注意配對：<code>either</code> 的好朋友是 <code>or</code>！</p>
+          <div class="example-box">
+            <span>We can visit <u>either</u> the Science Museum <u>or</u> the Space Museum.</span>
+            <button class="mini-speak-btn" onclick="speakText('We can visit either the Science Museum or the Space Museum.')">🔊</button>
+          </div>
+        </div>
+        <div class="grammar-card orange">
+          <h3>3. neither A nor B（兩者皆不）</h3>
+          <p>表示「A 和 B <strong>兩者都不</strong>」。<br>• 必須配對 <code>nor</code>（不能配 <code>or</code>）。<br>• 動詞保持<strong>肯定形式</strong>，避免雙重否定！</p>
+          <div class="example-box">
+            <span>I <u>like neither</u> hiking <u>nor</u> cycling.</span>
+            <button class="mini-speak-btn" onclick="speakText('I like neither hiking nor cycling.')">🔊</button>
+          </div>
+          <div class="example-box">
+            <span><u>Neither</u> Tom <u>nor</u> Amy <u>wants</u> to go.</span>
+            <button class="mini-speak-btn" onclick="speakText('Neither Tom nor Amy wants to go.')">🔊</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ============================================================
+       1. SVG Character Avatars & Audio Engine (100% Offline)
+       ============================================================ */
+    const CHARACTERS = {
+      Tom:  { bg: "#dbeafe", hair: "#334155", skin: "#fde68a", shirt: "#3b82f6", label: "Tom" },
+      Amy:  { bg: "#fce7f3", hair: "#7c2d12", skin: "#fed7aa", shirt: "#ec4899", label: "Amy" },
+      Ken:  { bg: "#dcfce7", hair: "#1e293b", skin: "#fde68a", shirt: "#10b981", label: "Ken" },
+      May:  { bg: "#fef3c7", hair: "#92400e", skin: "#ffedd5", shirt: "#f59e0b", label: "May" },
+      Sam:  { bg: "#ede9fe", hair: "#0f172a", skin: "#fed7aa", shirt: "#8b5cf6", label: "Sam" },
+      Chloe:{ bg: "#ffe4e6", hair: "#451a03", skin: "#fde68a", shirt: "#f43f5e", label: "Chloe" },
+      Leo:  { bg: "#e0f2fe", hair: "#1e293b", skin: "#ffedd5", shirt: "#0284c7", label: "Leo" }
+    };
+
+    function getAvatarSvg(name) {
+      const c = CHARACTERS[name] || CHARACTERS.Tom;
+      const isGirl = ["Amy", "May", "Chloe"].includes(name);
+      return `
+        <svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">
+          <rect width="64" height="64" fill="${c.bg}" />
+          <path d="M12 64 C12 46, 52 46, 52 64 Z" fill="${c.shirt}" />
+          ${isGirl
+            ? `<circle cx="32" cy="28" r="16" fill="${c.hair}" />
+               <path d="M16 28 Q14 44 20 46 L44 46 Q50 44 48 28 Z" fill="${c.hair}" />`
+            : `<path d="M17 26 C17 11, 47 11, 47 26 Z" fill="${c.hair}" />`
+          }
+          <circle cx="32" cy="29" r="13" fill="${c.skin}" />
+          ${isGirl
+            ? `<path d="M19 26 Q32 16 45 26 Q38 14 26 15 Z" fill="${c.hair}" />`
+            : `<path d="M19 24 Q26 16 45 22 Q41 13 24 15 Z" fill="${c.hair}" />`
+          }
+          <circle cx="27" cy="29" r="2" fill="#1e293b" />
+          <circle cx="37" cy="29" r="2" fill="#1e293b" />
+          <path d="M27 35 Q32 39 37 35" stroke="#b45309" stroke-width="2" fill="none" stroke-linecap="round" />
+        </svg>
+      `;
+    }
+
+    /* Web Audio SFX */
+    let audioCtx = null;
+    function playSfx(type) {
+      if (!state.sfxEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        if (type === "correct") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.09);
+          osc.frequency.setValueAtTime(783.99, now + 0.18);
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+          osc.start(now);
+          osc.stop(now + 0.43);
+        } else if (type === "wrong") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(280, now);
+          osc.frequency.linearRampToValueAtTime(210, now + 0.22);
+          gain.gain.setValueAtTime(0.16, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+          osc.start(now);
+          osc.stop(now + 0.27);
+        } else {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(440, now);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+          osc.start(now);
+          osc.stop(now + 0.09);
+        }
+      } catch (e) { /* Ignore audio block */ }
+    }
+
+    /* Web Speech API (en-GB / en-US) */
+    let currentUtterance = null;
+    function pickVoice(langPref) {
+      if (!("speechSynthesis" in window)) return null;
+      const voices = window.speechSynthesis.getVoices();
+      if (!voices.length) return null;
+      const exact = voices.find(v => v.lang.toLowerCase() === langPref.toLowerCase());
+      if (exact) return exact;
+      const prefix = voices.find(v => v.lang.toLowerCase().startsWith(langPref.slice(0, 2).toLowerCase()));
+      return prefix || voices[0];
+    }
+
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.onvoiceschanged = () => {};
+    }
+
+    function speakText(text, onStateChange) {
+      if (!("speechSynthesis" in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utt = new SpeechSynthesisUtterance(text);
+        utt.lang = state.accent;
+        const chosen = pickVoice(state.accent);
+        if (chosen) utt.voice = chosen;
+        utt.rate = 0.88;
+        utt.pitch = 1.02;
+        if (onStateChange) {
+          utt.onstart = () => onStateChange(true);
+          utt.onend = () => onStateChange(false);
+          utt.onerror = () => onStateChange(false);
+        }
+        currentUtterance = utt;
+        window.speechSynthesis.speak(utt);
+      } catch (e) {
+        if (onStateChange) onStateChange(false);
+      }
+    }
+
+    function highlightGrammarKeywords(sentence) {
+      const pattern = /\b(Shall we|either|neither|nor|or)\b/gi;
+      return sentence.replace(pattern, (m) => `<span class="kw-highlight">${m}</span>`);
+    }
+
+    /* ============================================================
+       2. Question Bank (3 Levels x 5 Questions = 15 Questions)
+       ============================================================ */
+    const LEVEL_INFO = {
+      1: { title: "Level 1：情緒與喜好判斷", subtitle: "分辨 either... or 與 neither... nor 的正確用法", badge: "Level 1 / 3" },
+      2: { title: "Level 2：提出建議接龍", subtitle: "運用「Shall we + 原形動詞...?」重組正確問句", badge: "Level 2 / 3" },
+      3: { title: "Level 3：終極行程配對挑戰", subtitle: "根據朋友條件選出活動，並綜合運用三大文法！", badge: "Level 3 / 3" }
+    };
+
+    const QUESTIONS = [
+      // ---------------- LEVEL 1 (5 Questions) ----------------
+      {
+        id: "L1-Q1",
+        level: 1,
+        speaker: "Leo",
+        promptEn: "What do you want to do this Saturday, Tom?",
+        promptZh: "Leo 問 Tom 星期六想做什麼。看看 Tom 的表情，幫他選出正確的回答：",
+        cards: [
+          { icon: "🥾", label: "Hiking", mood: "dislike", moodText: "😫 Don't like!" },
+          { icon: "🚴", label: "Cycling", mood: "dislike", moodText: "😫 Don't like!" }
+        ],
+        options: [
+          { text: "I like neither hiking nor cycling.", isCorrect: true },
+          { text: "I like neither hiking or cycling.", doctor: "小心！neither 的好朋友是 nor，不是 or 喔！（neither... nor...）" },
+          { text: "I don't like neither hiking nor cycling.", doctor: "注意避免雙重否定！neither 本身已有「不」的意思，動詞要保持肯定形式（I like neither...），不能再加 don't！" },
+          { text: "I like either hiking nor cycling.", doctor: "配對錯誤！either 要配 or（二選一），neither 才配 nor（兩者皆不）喔！" }
+        ],
+        spokenText: "What do you want to do this Saturday, Tom? I like neither hiking nor cycling."
+      },
+      {
+        id: "L1-Q2",
+        level: 1,
+        speaker: "Chloe",
+        promptEn: "Which sport do you want to play today, Amy?",
+        promptZh: "Amy 兩項運動都喜歡！選出正確的「二選一」句子：",
+        cards: [
+          { icon: "🏊", label: "Swimming", mood: "like", moodText: "😊 Love it!" },
+          { icon: "🏸", label: "Badminton", mood: "like", moodText: "😊 Love it!" }
+        ],
+        options: [
+          { text: "We can either go swimming or play badminton.", isCorrect: true },
+          { text: "We can either go swimming nor play badminton.", doctor: "配對錯誤！either 的好朋友是 or（either... or...），不能配 nor 喔！" },
+          { text: "We can neither go swimming or play badminton.", doctor: "小心！neither 不能配 or，而且這裡是兩者皆可、二選一，要用 either... or...！" },
+          { text: "We can neither go swimming nor play badminton.", doctor: "看看 Amy 的笑臉 😊！她兩項都喜歡，想「二選一」，要用 either... or...，不是 neither... nor...！" }
+        ],
+        spokenText: "Which sport do you want to play today, Amy? We can either go swimming or play badminton."
+      },
+      {
+        id: "L1-Q3",
+        level: 1,
+        speaker: "May",
+        promptEn: "Where should we go this afternoon, Ken?",
+        promptZh: "Ken 覺得兩個博物館都可以去！選出正確的「二選一」句子：",
+        cards: [
+          { icon: "🔬", label: "Science Museum", mood: "choice", moodText: "🤔 Either is fine!" },
+          { icon: "🚀", label: "Space Museum", mood: "choice", moodText: "🤔 Either is fine!" }
+        ],
+        options: [
+          { text: "We can visit either the Science Museum or the Space Museum.", isCorrect: true },
+          { text: "We can visit either the Science Museum nor the Space Museum.", doctor: "小心！either 必須配對 or（either... or...），不是 nor 喔！" },
+          { text: "We can visit neither the Science Museum or the Space Museum.", doctor: "配對錯誤！neither 不能配 or，而且二選一要使用 either... or...！" },
+          { text: "We don't visit neither the Science Museum nor the Space Museum.", doctor: "注意雙重否定錯誤（don't + neither），而且意思變成兩個都不去，不符合 🤔 二選一喔！" }
+        ],
+        spokenText: "Where should we go this afternoon, Ken? We can visit either the Science Museum or the Space Museum."
+      },
+      {
+        id: "L1-Q4",
+        level: 1,
+        speaker: "Sam",
+        promptEn: "Do Tom and Amy want to ride the roller coaster?",
+        promptZh: "Tom 和 Amy 兩個人都怕坐過山車！選出正確的句子：",
+        cards: [
+          { icon: "👦", label: "Tom: Roller Coaster", mood: "dislike", moodText: "😫 Too scary!" },
+          { icon: "👧", label: "Amy: Roller Coaster", mood: "dislike", moodText: "😫 No way!" }
+        ],
+        options: [
+          { text: "Neither Tom nor Amy wants to ride the roller coaster.", isCorrect: true },
+          { text: "Neither Tom or Amy wants to ride the roller coaster.", doctor: "小心！neither 的好朋友是 nor，不是 or 喔！（Neither Tom nor Amy...）" },
+          { text: "Neither Tom nor Amy doesn't want to ride the roller coaster.", doctor: "注意避免雙重否定！用了 Neither... nor... 後，動詞要保持肯定形式（wants），不能再加 doesn't！" },
+          { text: "Either Tom nor Amy wants to ride the roller coaster.", doctor: "配對錯誤！表示「兩個人都不想」，要用 Neither... nor...，不能把 either 和 nor 混用喔！" }
+        ],
+        spokenText: "Do Tom and Amy want to ride the roller coaster? Neither Tom nor Amy wants to ride the roller coaster."
+      },
+      {
+        id: "L1-Q5",
+        level: 1,
+        speaker: "Ken",
+        promptEn: "What does May think about staying indoors all day?",
+        promptZh: "May 對兩項室內活動都提不起勁！選出文法完全正確的句子：",
+        cards: [
+          { icon: "🎮", label: "Video Games", mood: "dislike", moodText: "😫 Boring!" },
+          { icon: "📺", label: "Watching TV", mood: "dislike", moodText: "😫 Boring!" }
+        ],
+        options: [
+          { text: "May likes neither playing video games nor watching TV.", isCorrect: true },
+          { text: "May doesn't like neither playing video games nor watching TV.", doctor: "小心雙重否定！neither 本身已包含否定意思，前面的動詞要用肯定形式 likes，不能用 doesn't like！" },
+          { text: "May likes neither playing video games or watching TV.", doctor: "小心！neither 的好朋友是 nor，不是 or 喔！" },
+          { text: "May likes either playing video games or watching TV.", doctor: "看看 May 的表情 😫！她兩個都不喜歡，要用 neither... nor...，而不是 either... or...！" }
+        ],
+        spokenText: "What does May think about staying indoors all day? May likes neither playing video games nor watching TV."
+      },
+
+      // ---------------- LEVEL 2 (5 Questions) ----------------
+      {
+        id: "L2-Q1",
+        level: 2,
+        speaker: "Amy",
+        promptEn: "I like neither indoor games nor watching TV.",
+        promptZh: "Amy 不想留在室內。請點擊單字積木，建議大家「去野餐」：",
+        targetWords: ["Shall", "we", "go", "on", "a", "picnic"],
+        distractors: ["going", "went"],
+        baseVerb: "go",
+        badVerbs: { going: "-ing 形式", went: "過去式" },
+        spokenText: "I like neither indoor games nor watching TV. Shall we go on a picnic?"
+      },
+      {
+        id: "L2-Q2",
+        level: 2,
+        speaker: "Ken",
+        promptEn: "It's so hot today! I want neither hiking nor running.",
+        promptZh: "天氣好熱！請點擊單字積木，建議大家「吃一些雪糕」：",
+        targetWords: ["Shall", "we", "eat", "some", "ice", "cream"],
+        distractors: ["eating", "ate"],
+        baseVerb: "eat",
+        badVerbs: { eating: "-ing 形式", ate: "過去式" },
+        spokenText: "It's so hot today! I want neither hiking nor running. Shall we eat some ice cream?"
+      },
+      {
+        id: "L2-Q3",
+        level: 2,
+        speaker: "May",
+        promptEn: "We can visit either the Science Museum or the Space Museum.",
+        promptZh: "決定去博物館了！請點擊單字積木，建議大家「搭港鐵去那裡」：",
+        targetWords: ["Shall", "we", "take", "the", "MTR", "there"],
+        distractors: ["taking", "took"],
+        baseVerb: "take",
+        badVerbs: { taking: "-ing 形式", took: "過去式" },
+        spokenText: "We can visit either the Science Museum or the Space Museum. Shall we take the MTR there?"
+      },
+      {
+        id: "L2-Q4",
+        level: 2,
+        speaker: "Sam",
+        promptEn: "I like both outdoor sports and team games!",
+        promptZh: "Sam 喜歡戶外運動！請點擊單字積木，建議大家「在公園打羽毛球」：",
+        targetWords: ["Shall", "we", "play", "badminton", "in", "the", "park"],
+        distractors: ["playing", "played"],
+        baseVerb: "play",
+        badVerbs: { playing: "-ing 形式", played: "過去式" },
+        spokenText: "I like both outdoor sports and team games! Shall we play badminton in the park?"
+      },
+      {
+        id: "L2-Q5",
+        level: 2,
+        speaker: "Chloe",
+        promptEn: "Neither Leo nor Amy has seen the Big Buddha before.",
+        promptZh: "他們都未見過天壇大佛！請點擊單字積木，建議大家「參觀天壇大佛」：",
+        targetWords: ["Shall", "we", "visit", "the", "Big", "Buddha"],
+        distractors: ["visiting", "visited"],
+        baseVerb: "visit",
+        badVerbs: { visiting: "-ing 形式", visited: "過去式" },
+        spokenText: "Neither Leo nor Amy has seen the Big Buddha before. Shall we visit the Big Buddha?"
+      },
+
+      // ---------------- LEVEL 3 (5 Questions) ----------------
+      {
+        id: "L3-Q1",
+        level: 3,
+        constraints: [
+          { name: "Ken", textEn: "I don't have much money.", textZh: "我沒有很多錢（要免費或便宜）。" },
+          { name: "May", textEn: "I don't like outdoor sports.", textZh: "我不喜歡戶外運動（要室內活動）。" }
+        ],
+        activities: [
+          { id: "a", icon: "🎡", title: "Theme Park", tags: ["💰 $450", "☀️ Outdoor"], isCorrect: false, failReason: "這個活動又貴（$450）又是戶外活動，Ken 和 May 都不適合喔！" },
+          { id: "b", icon: "⚽", title: "Play Football", tags: ["💰 Free", "☀️ Outdoor"], isCorrect: false, failReason: "May 說她不喜歡戶外運動（outdoor sports），踢足球在戶外喔！" },
+          { id: "c", icon: "⛸️", title: "Ice Skating", tags: ["💰 $150", "🏠 Indoor"], isCorrect: false, failReason: "Ken 說他沒有很多錢（$150 太貴了），再找找免費的室內活動吧！" },
+          { id: "d", icon: "🏛️", title: "History Museum", tags: ["💰 Free", "🏠 Indoor"], isCorrect: true }
+        ],
+        summaryParts: [
+          "We can ",
+          { id: "b1", answer: "neither", choices: ["neither", "either"], wrongMsg: "這裡兩個活動都不可以去，要用 neither... nor... 表示「兩者都不」喔！" },
+          " go to the expensive theme park ",
+          { id: "b2", answer: "nor", choices: ["nor", "or"], wrongMsg: "小心！neither 的好朋友是 nor，不是 or 喔！" },
+          " play football. Shall we ",
+          { id: "b3", answer: "visit", choices: ["visit", "visiting", "visited"], wrongMsg: "Shall we 後面要接原形動詞（Base Form）：visit！" },
+          " the free museum?"
+        ],
+        spokenText: "We can neither go to the expensive theme park nor play football. Shall we visit the free museum?"
+      },
+      {
+        id: "L3-Q2",
+        level: 3,
+        constraints: [
+          { name: "Sam", textEn: "It is raining heavily outside!", textZh: "外面正下著大雨（不能去戶外）。" },
+          { name: "Chloe", textEn: "My legs hurt. I can't walk a lot.", textZh: "我腳很累，不想走太多路。" }
+        ],
+        activities: [
+          { id: "a", icon: "🥾", title: "Go Hiking", tags: ["🌧️ Outdoor", "🚶 Lots of walking"], isCorrect: false, failReason: "外面下大雨，而且行山要走很多路，兩位朋友都不合適！" },
+          { id: "b", icon: "🚴", title: "Go Cycling", tags: ["🌧️ Outdoor", "💪 Tiring"], isCorrect: false, failReason: "下雨天在戶外踏單車會淋濕，而且腳會很累喔！" },
+          { id: "c", icon: "🛍️", title: "Huge Shopping Mall", tags: ["🏠 Indoor", "🚶 Lots of walking"], isCorrect: false, failReason: "雖然商場在室內，但 Chloe 說她的腳很累，不能走太多路喔！" },
+          { id: "d", icon: "🎬", title: "Cinema Movie", tags: ["🏠 Indoor", "🪑 Sit & Relax"], isCorrect: true }
+        ],
+        summaryParts: [
+          "We can ",
+          { id: "b1", answer: "neither", choices: ["neither", "either"], wrongMsg: "下雨天兩個戶外活動都不能做，要用 neither 表示「兩者都不」！" },
+          " go hiking ",
+          { id: "b2", answer: "nor", choices: ["nor", "or"], wrongMsg: "小心！neither 的好朋友是 nor，不是 or 喔！" },
+          " go cycling in the rain. Shall we ",
+          { id: "b3", answer: "watch", choices: ["watch", "watching", "watched"], wrongMsg: "Shall we 後面要接原形動詞（Base Form）：watch！" },
+          " a movie at the cinema?"
+        ],
+        spokenText: "We can neither go hiking nor go cycling in the rain. Shall we watch a movie at the cinema?"
+      },
+      {
+        id: "L3-Q3",
+        level: 3,
+        constraints: [
+          { name: "Leo", textEn: "I don't eat any meat.", textZh: "我是素食者，不吃肉類。" },
+          { name: "Amy", textEn: "I can't eat spicy food!", textZh: "我一點辣也不能吃！" }
+        ],
+        activities: [
+          { id: "a", icon: "🍗", title: "Fried Chicken", tags: ["🥩 Has meat", "😊 Mild"], isCorrect: false, failReason: "炸雞含有肉類，素食的 Leo 不能吃喔！" },
+          { id: "b", icon: "🌶️", title: "Spicy Hotpot", tags: ["🥩 Has meat", "🔥 Very spicy"], isCorrect: false, failReason: "麻辣火鍋既含肉又很辣，Leo 和 Amy 都不能吃！" },
+          { id: "c", icon: "🍔", title: "Beef Burgers", tags: ["🥩 Has meat", "😊 Mild"], isCorrect: false, failReason: "牛肉漢堡有肉類，不符合 Leo 的飲食條件喔！" },
+          { id: "d", icon: "🥗", title: "Veggie Salad & Pasta", tags: ["🥬 No meat", "😊 Not spicy"], isCorrect: true }
+        ],
+        summaryParts: [
+          "We can eat ",
+          { id: "b1", answer: "neither", choices: ["neither", "either"], wrongMsg: "這裡有肯定動詞 can eat，要表達「兩者都不吃」，要用 neither！" },
+          " fried chicken ",
+          { id: "b2", answer: "nor", choices: ["nor", "or"], wrongMsg: "小心！neither 的好朋友是 nor，不是 or 喔！" },
+          " spicy hotpot. Shall we ",
+          { id: "b3", answer: "try", choices: ["try", "trying", "tried"], wrongMsg: "Shall we 後面要接原形動詞（Base Form）：try！" },
+          " the veggie café?"
+        ],
+        spokenText: "We can eat neither fried chicken nor spicy hotpot. Shall we try the veggie café?"
+      },
+      {
+        id: "L3-Q4",
+        level: 3,
+        constraints: [
+          { name: "Ken", textEn: "I have a piano lesson until 1:00 p.m.", textZh: "我鋼琴課上到下午 1 時才結束。" },
+          { name: "May", textEn: "I get dizzy on mountain buses.", textZh: "我坐蜿蜒的山路巴士會頭暈。" }
+        ],
+        activities: [
+          { id: "a", icon: "🥟", title: "Morning Dim Sum", tags: ["🕤 9:30 a.m.", "🚇 By MTR"], isCorrect: false, failReason: "早上 9:30 Ken 還沒下課呢，只能選下午的活動！" },
+          { id: "b", icon: "⛴️", title: "Morning Ferry", tags: ["🕙 10:00 a.m.", "⛴️ By Ferry"], isCorrect: false, failReason: "Ken 的鋼琴課 1:00 p.m. 才結束，早上 10:00 去不了喔！" },
+          { id: "c", icon: "🚌", title: "Mountain Bus Tour", tags: ["🕑 2:00 p.m.", "🚌 By Bus"], isCorrect: false, failReason: "May 坐山路巴士會頭暈，這個行程不適合她！" },
+          { id: "d", icon: "🧺", title: "Harbourfront Picnic", tags: ["🕝 2:30 p.m.", "🚇 By MTR"], isCorrect: true }
+        ],
+        summaryParts: [
+          "We can ",
+          { id: "b1", answer: "neither", choices: ["neither", "either"], wrongMsg: "早上見面和坐山路巴士都不行，要用 neither 表示「兩者都不」！" },
+          " meet in the morning ",
+          { id: "b2", answer: "nor", choices: ["nor", "or"], wrongMsg: "小心！neither 的好朋友是 nor，不是 or 喔！" },
+          " take a mountain bus. Shall we ",
+          { id: "b3", answer: "have", choices: ["have", "having", "had"], wrongMsg: "Shall we 後面要接原形動詞（Base Form）：have！" },
+          " a picnic in the afternoon?"
+        ],
+        spokenText: "We can neither meet in the morning nor take a mountain bus. Shall we have a picnic in the afternoon?"
+      },
+      {
+        id: "L3-Q5",
+        level: 3,
+        constraints: [
+          { name: "Sam", textEn: "I don't like noisy video arcades.", textZh: "我不喜歡嘈吵的遊戲機中心。" },
+          { name: "Chloe", textEn: "I don't like scary rides.", textZh: "我害怕驚嚇的機動遊戲或鬼屋。" }
+        ],
+        activities: [
+          { id: "a", icon: "🕹️", title: "Game Arcade", tags: ["🔊 Noisy", "🏠 Indoor"], isCorrect: false, failReason: "Sam 不喜歡嘈吵的遊戲機中心喔！" },
+          { id: "b", icon: "👻", title: "Haunted House", tags: ["😱 Scary", "🏠 Indoor"], isCorrect: false, failReason: "Chloe 害怕驚嚇的鬼屋，我們要選不嚇人的活動！" },
+          { id: "c", icon: "🎢", title: "Giant Roller Coaster", tags: ["😱 Scary", "🔊 Noisy"], isCorrect: false, failReason: "過山車既嘈吵又嚇人，Sam 和 Chloe 都不喜歡！" },
+          { id: "d", icon: "🎨", title: "Art Gallery / Library", tags: ["🤫 Quiet", "😊 Not scary"], isCorrect: true }
+        ],
+        summaryParts: [
+          "We like ",
+          { id: "b1", answer: "neither", choices: ["neither", "either"], wrongMsg: "兩項都不喜歡，且動詞 like 為肯定形式，所以要用 neither！" },
+          " noisy arcades ",
+          { id: "b2", answer: "nor", choices: ["nor", "or"], wrongMsg: "小心！neither 的好朋友是 nor，不是 or 喔！" },
+          " scary rides. We can visit ",
+          { id: "b3", answer: "either", choices: ["either", "neither"], wrongMsg: "後面是 or（二選一：美術館或圖書館），所以要配 either！" },
+          " the art gallery or the library. Shall we ",
+          { id: "b4", answer: "go", choices: ["go", "going", "went"], wrongMsg: "Shall we 後面要接原形動詞（Base Form）：go！" },
+          " there now?"
+        ],
+        spokenText: "We like neither noisy arcades nor scary rides. We can visit either the art gallery or the library. Shall we go there now?"
+      }
+    ];
+
+    /* ============================================================
+       3. Game State
+       ============================================================ */
+    const state = {
+      screen: "start", // start | play | transition | summary
+      accent: "en-GB",
+      sfxEnabled: true,
+      score: 0,
+      queue: [],       // array of question objects
+      qIndex: 0,
+      isReviewMode: false,
+      mistakes: [],    // list of question IDs missed on first try
+      firstTryMap: {}, // id -> boolean (true if never missed)
+      currentHadError: false,
+      // per-question UI state
+      l1Answered: false,
+      l1WrongOpts: [],
+      l2Bank: [],      // [{id, word, used}]
+      l2Placed: [],    // [{bankId, word}]
+      l2Solved: false,
+      l3Step: 1,       // 1 = pick activity, 2 = fill summary
+      l3WrongActs: [],
+      l3SelectedAct: null,
+      l3Blanks: {},    // blankId -> chosen word
+      l3ActiveBlank: null,
+      l3Solved: false,
+      doctorMsg: "",
+      isSpeaking: false,
+      transitionNextLevel: 2
+    };
+
+    const $stage = document.getElementById("mainStage");
+    const $scoreVal = document.getElementById("scoreValue");
+    const $reviewBadge = document.getElementById("reviewModeBadge");
+
+    /* ============================================================
+       4. Helpers & Navigation
+       ============================================================ */
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function updateHud() {
+      $scoreVal.textContent = state.score;
+      $reviewBadge.classList.toggle("hidden", !state.isReviewMode);
+    }
+
+    function startNewRun(startLevel = 1, singleLevelOnly = false) {
+      state.score = 0;
+      state.isReviewMode = false;
+      state.mistakes = [];
+      state.firstTryMap = {};
+      if (singleLevelOnly) {
+        state.queue = QUESTIONS.filter(q => q.level === startLevel);
+      } else {
+        state.queue = QUESTIONS.filter(q => q.level >= startLevel);
+      }
+      state.qIndex = 0;
+      state.screen = "play";
+      initQuestionState();
+      render();
+    }
+
+    function startMistakeReview() {
+      const reviewQs = QUESTIONS.filter(q => state.mistakes.includes(q.id));
+      if (!reviewQs.length) return;
+      state.isReviewMode = true;
+      state.queue = reviewQs;
+      state.qIndex = 0;
+      state.screen = "play";
+      initQuestionState();
+      render();
+    }
+
+    function initQuestionState() {
+      const q = state.queue[state.qIndex];
+      state.currentHadError = false;
+      state.doctorMsg = "";
+      state.isSpeaking = false;
+
+      if (q.level === 1) {
+        state.l1Answered = false;
+        state.l1WrongOpts = [];
+        // Shuffle options safely once per question load
+        q._shuffledOpts = shuffleArray(q.options);
+      } else if (q.level === 2) {
+        const allWords = [...q.targetWords, ...q.distractors];
+        state.l2Bank = shuffleArray(allWords).map((w, idx) => ({ id: idx, word: w, used: false }));
+        state.l2Placed = [];
+        state.l2Solved = false;
+      } else if (q.level === 3) {
+        state.l3Step = 1;
+        state.l3WrongActs = [];
+        state.l3SelectedAct = null;
+        state.l3Blanks = {};
+        const firstBlank = q.summaryParts.find(p => typeof p === "object");
+        state.l3ActiveBlank = firstBlank ? firstBlank.id : null;
+        state.l3Solved = false;
+      }
+    }
+
+    function markMistake(q) {
+      state.currentHadError = true;
+      if (!state.isReviewMode && !state.mistakes.includes(q.id)) {
+        state.mistakes.push(q.id);
+      }
+    }
+
+    function markQuestionSuccess(q) {
+      playSfx("correct");
+      if (!state.isReviewMode) {
+        if (!state.currentHadError) {
+          state.score += 10;
+          state.firstTryMap[q.id] = true;
+        } else {
+          state.score += 5;
+          state.firstTryMap[q.id] = false;
+        }
+      } else {
+        // In review mode: remove from mistakes only if solved without error this time,
+        // otherwise keep it queued at the end so they master it!
+        if (!state.currentHadError) {
+          state.mistakes = state.mistakes.filter(id => id !== q.id);
+          state.score += 5;
+        } else {
+          state.queue.push(q);
+        }
+      }
+      updateHud();
+      triggerSpeak(q.spokenText);
+    }
+
+    function triggerSpeak(text) {
+      speakText(text, (speaking) => {
+        state.isSpeaking = speaking;
+        const waveEl = document.getElementById("speakingWaveEl");
+        if (waveEl) waveEl.classList.toggle("hidden", !speaking);
+      });
+    }
+
+    function nextStep() {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      const prevQ = state.queue[state.qIndex];
+      state.qIndex++;
+      if (state.qIndex >= state.queue.length) {
+        state.screen = "summary";
+        render();
+        return;
+      }
+      const nextQ = state.queue[state.qIndex];
+      if (!state.isReviewMode && nextQ.level !== prevQ.level) {
+        state.transitionNextLevel = nextQ.level;
+        state.screen = "transition";
+        render();
+        return;
+      }
+      initQuestionState();
+      render();
+    }
+
+    /* ============================================================
+       5. Renderers
+       ============================================================ */
+    function render() {
+      updateHud();
+      if (state.screen === "start") renderStart();
+      else if (state.screen === "play") renderPlay();
+      else if (state.screen === "transition") renderTransition();
+      else if (state.screen === "summary") renderSummary();
+    }
+
+    function renderStart() {
+      $stage.innerHTML = `
+        <div class="hero-banner">
+          <div class="hero-badge">📚 Longman Elect (P.5 – P.6) · Interactive Grammar Adventure</div>
+          <h1 class="hero-title">週末一日遊：文法大挑戰！</h1>
+          <p class="hero-sub">
+            跟朋友規劃完美週末一日遊！通過 <strong>3 大關卡（共 15 題）</strong>，熟習
+            <code>Shall we...?</code>、<code>either... or...</code> 與 <code>neither... nor...</code> 的地道用法！
+          </p>
+
+          <div class="grammar-preview-grid">
+            <div class="grammar-card blue">
+              <h3>💡 Shall we + 原形動詞...?</h3>
+              <p>提出建議的禮貌問句，動詞一定要保持<strong>原形 (Base Form)</strong>！</p>
+              <div class="example-box">
+                <span>Shall we <u>go</u> to the theme park?</span>
+                <button class="mini-speak-btn" onclick="speakText('Shall we go to the theme park?')">🔊</button>
+              </div>
+            </div>
+            <div class="grammar-card green">
+              <h3>⚖️ either A or B（二選一）</h3>
+              <p>兩者皆可、任選其一。<code>either</code> 必須配對 <code>or</code>！</p>
+              <div class="example-box">
+                <span>We can visit <u>either</u> the Science Museum <u>or</u> the Space Museum.</span>
+                <button class="mini-speak-btn" onclick="speakText('We can visit either the Science Museum or the Space Museum.')">🔊</button>
+              </div>
+            </div>
+            <div class="grammar-card orange">
+              <h3>🚫 neither A nor B（兩者皆不）</h3>
+              <p>配對 <code>nor</code>，且前面動詞保持<strong>肯定形式</strong>（避免雙重否定）！</p>
+              <div class="example-box">
+                <span>I <u>like neither</u> hiking <u>nor</u> cycling.</span>
+                <button class="mini-speak-btn" onclick="speakText('I like neither hiking nor cycling.')">🔊</button>
+              </div>
+            </div>
+          </div>
+
+          <button class="btn btn-primary" style="font-size:1.2rem;padding:16px 36px;" onclick="startNewRun(1, false)">
+            🚀 開始完整冒險 (Level 1 → 3)
+          </button>
+
+          <div class="level-select-row">
+            <button class="btn btn-outline" onclick="startNewRun(1, true)">🎯 只練 Level 1（喜好判斷）</button>
+            <button class="btn btn-outline" onclick="startNewRun(2, true)">🧱 只練 Level 2（建議重組）</button>
+            <button class="btn btn-outline" onclick="startNewRun(3, true)">🏆 只練 Level 3（綜合挑戰）</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTransition() {
+      const nextInfo = LEVEL_INFO[state.transitionNextLevel];
+      const prevLevel = state.transitionNextLevel - 1;
+      $stage.innerHTML = `
+        <div style="text-align:center;padding:24px 12px;">
+          <div style="font-size:3.5rem;margin-bottom:8px;">🎉</div>
+          <h2 style="font-size:1.8rem;margin:0 0 8px;color:#059669;">完成 Level ${prevLevel}！</h2>
+          <p style="font-size:1.05rem;color:#475569;margin:0 0 20px;">
+            做得好！你現在累計獲得 <strong>${state.score}</strong> 分。準備好進入下一關嗎？
+          </p>
+          <div style="background:#eff6ff;border:2px solid #93c5fd;border-radius:20px;padding:18px;max-width:540px;margin:0 auto 24px;">
+            <div style="font-weight:900;color:#1d4ed8;font-size:1.2rem;margin-bottom:6px;">${nextInfo.title}</div>
+            <div style="color:#334155;font-weight:700;">${nextInfo.subtitle}</div>
+          </div>
+          <button class="btn btn-mint" style="font-size:1.15rem;padding:15px 34px;" onclick="continueFromTransition()">
+            前進 ${nextInfo.badge} →
+          </button>
+        </div>
+      `;
+    }
+
+    function continueFromTransition() {
+      state.screen = "play";
+      initQuestionState();
+      render();
+    }
+
+    function renderPlay() {
+      const q = state.queue[state.qIndex];
+      const lvlInfo = LEVEL_INFO[q.level];
+      const pct = Math.round(((state.qIndex + (isCurrentSolved(q) ? 1 : 0)) / state.queue.length) * 100);
+      const levelQs = state.queue.filter(item => item.level === q.level);
+      const posInLevel = levelQs.indexOf(q) + 1;
+
+      const headerHtml = `
+        <div class="progress-wrap">
+          <span class="level-tag">${state.isReviewMode ? `🩺 錯題特訓` : lvlInfo.title}</span>
+          <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+          <span class="q-counter">${state.isReviewMode ? `第 ${state.qIndex + 1} / ${state.queue.length} 題` : `第 ${posInLevel} / ${levelQs.length} 題`}</span>
+        </div>
+      `;
+
+      if (q.level === 1) renderLevel1(q, headerHtml);
+      else if (q.level === 2) renderLevel2(q, headerHtml);
+      else renderLevel3(q, headerHtml);
+    }
+
+    function isCurrentSolved(q) {
+      if (q.level === 1) return state.l1Answered;
+      if (q.level === 2) return state.l2Solved;
+      return state.l3Solved;
+    }
+
+    function renderDoctorPanel() {
+      if (!state.doctorMsg) return "";
+      return `
+        <div class="doctor-panel" role="alert">
+          <div class="doctor-icon">🩺</div>
+          <div>
+            <div class="doctor-title">文法小醫生（Grammar Doctor）提示：</div>
+            <div class="doctor-msg">${state.doctorMsg}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSuccessPanel(q) {
+      const isLast = state.qIndex === state.queue.length - 1;
+      return `
+        <div class="success-panel">
+          <div class="success-header">
+            <div class="success-title">
+              ✅ 答對了！Great job!
+              <span id="speakingWaveEl" class="speaking-wave ${state.isSpeaking ? "" : "hidden"}">
+                <span></span><span></span><span></span>
+              </span>
+            </div>
+            <button class="btn btn-outline" style="min-height:42px;padding:8px 16px;font-size:0.95rem;" onclick="replayCurrentSpeech()">
+              🔊 Listen Again 再聽一次
+            </button>
+          </div>
+          <div class="spoken-sentence-box">${highlightGrammarKeywords(q.spokenText)}</div>
+          <div style="display:flex;justify-content:flex-end;">
+            <button class="btn btn-mint" onclick="nextStep()">
+              ${isLast ? "查看結算成績 🏆" : "下一題 Next →"}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function replayCurrentSpeech() {
+      const q = state.queue[state.qIndex];
+      triggerSpeak(q.spokenText);
+    }
+
+    /* ---------------- Level 1 Renderer & Handlers ---------------- */
+    function renderLevel1(q, headerHtml) {
+      const letters = ["A", "B", "C", "D"];
+      const cardsHtml = q.cards.map(c => `
+        <div class="reaction-card ${c.mood}">
+          <div class="activity-icon-box">${c.icon}</div>
+          <div class="activity-label">${c.label}</div>
+          <div class="emotion-badge">${c.moodText}</div>
+        </div>
+      `).join("");
+
+      const optsHtml = q._shuffledOpts.map((opt, idx) => {
+        const isWrong = state.l1WrongOpts.includes(idx);
+        const cls = (state.l1Answered && opt.isCorrect) ? "correct" : (isWrong ? "wrong" : "");
+        const disabled = (state.l1Answered || isWrong) ? "disabled" : "";
+        return `
+          <button class="option-btn ${cls}" ${disabled} onclick="handleL1Option(${idx})">
+            <span class="option-letter">${letters[idx]}</span>
+            <span>${opt.text}</span>
+          </button>
+        `;
+      }).join("");
+
+      $stage.innerHTML = `
+        ${headerHtml}
+        <div class="dialogue-box">
+          <div class="avatar-wrap">${getAvatarSvg(q.speaker)}</div>
+          <div class="speech-content">
+            <div class="speaker-name">${q.speaker} 問道：</div>
+            <div class="speech-text">"${q.promptEn}"</div>
+            <div class="speech-zh">${q.promptZh}</div>
+          </div>
+          <button class="mini-speak-btn" title="朗讀題目" onclick="speakText('${q.promptEn.replace(/'/g, "\\'")}')">🔊</button>
+        </div>
+
+        <div class="reaction-grid">${cardsHtml}</div>
+
+        <div class="prompt-instruction">👇 點擊選出文法正確的句子：</div>
+        <div class="options-list">${optsHtml}</div>
+        ${renderDoctorPanel()}
+        ${state.l1Answered ? renderSuccessPanel(q) : ""}
+      `;
+    }
+
+    function handleL1Option(idx) {
+      const q = state.queue[state.qIndex];
+      const chosen = q._shuffledOpts[idx];
+      if (state.l1Answered || state.l1WrongOpts.includes(idx)) return;
+
+      if (chosen.isCorrect) {
+        state.l1Answered = true;
+        state.doctorMsg = "";
+        markQuestionSuccess(q);
+      } else {
+        playSfx("wrong");
+        state.l1WrongOpts.push(idx);
+        state.doctorMsg = chosen.doctor;
+        markMistake(q);
+      }
+      render();
+    }
+
+    /* ---------------- Level 2 Renderer & Handlers ---------------- */
+    function renderLevel2(q, headerHtml) {
+      const placedHtml = state.l2Placed.length
+        ? state.l2Placed.map((item, pos) => `
+            <button class="word-tile placed" ${state.l2Solved ? "disabled" : ""} onclick="removeL2Word(${pos})">
+              ${item.word}
+            </button>
+          `).join("")
+        : `<span style="color:#94a3b8;font-weight:700;padding-left:6px;">點擊下方單字積木，拼出 Shall we...? 建議問句...</span>`;
+
+      const bankHtml = state.l2Bank.map(item => `
+        <button class="word-tile ${item.used ? "used-placeholder" : ""}" ${item.used || state.l2Solved ? "disabled" : ""} onclick="addL2Word(${item.id})">
+          ${item.word}
+        </button>
+      `).join("");
+
+      $stage.innerHTML = `
+        ${headerHtml}
+        <div class="dialogue-box">
+          <div class="avatar-wrap">${getAvatarSvg(q.speaker)}</div>
+          <div class="speech-content">
+            <div class="speaker-name">${q.speaker} 說：</div>
+            <div class="speech-text">"${q.promptEn}"</div>
+            <div class="speech-zh">💡 ${q.promptZh}</div>
+          </div>
+          <button class="mini-speak-btn" title="朗讀朋友的話" onclick="speakText('${q.promptEn.replace(/'/g, "\\'")}')">🔊</button>
+        </div>
+
+        <div class="prompt-instruction">🧱 點擊積木排列句子（注意 <code>Shall we</code> 後面接什麼動詞形態！）：</div>
+        <div class="sentence-drop-zone ${state.l2Solved ? "correct" : (state.doctorMsg ? "wrong" : "")}">
+          ${placedHtml}
+          <span class="q-mark-fixed">?</span>
+        </div>
+
+        <div class="word-bank">${bankHtml}</div>
+
+        ${!state.l2Solved ? `
+          <div class="action-row">
+            <button class="btn btn-outline" onclick="clearL2Words()">↺ 重設 Clear</button>
+            <button class="btn btn-primary" ${state.l2Placed.length === 0 ? "disabled" : ""} onclick="checkL2Answer()">✓ 檢查答案 Check</button>
+          </div>
+        ` : ""}
+        ${renderDoctorPanel()}
+        ${state.l2Solved ? renderSuccessPanel(q) : ""}
+      `;
+    }
+
+    function addL2Word(bankId) {
+      if (state.l2Solved) return;
+      const item = state.l2Bank.find(b => b.id === bankId);
+      if (!item || item.used) return;
+      playSfx("tap");
+      item.used = true;
+      state.l2Placed.push({ bankId: item.id, word: item.word });
+      state.doctorMsg = "";
+      render();
+    }
+
+    function removeL2Word(pos) {
+      if (state.l2Solved) return;
+      playSfx("tap");
+      const [removed] = state.l2Placed.splice(pos, 1);
+      const bankItem = state.l2Bank.find(b => b.id === removed.bankId);
+      if (bankItem) bankItem.used = false;
+      state.doctorMsg = "";
+      render();
+    }
+
+    function clearL2Words() {
+      if (state.l2Solved) return;
+      playSfx("tap");
+      state.l2Placed = [];
+      state.l2Bank.forEach(b => b.used = false);
+      state.doctorMsg = "";
+      render();
+    }
+
+    function checkL2Answer() {
+      const q = state.queue[state.qIndex];
+      const userWords = state.l2Placed.map(p => p.word);
+
+      if (userWords.join(" ") === q.targetWords.join(" ")) {
+        state.l2Solved = true;
+        state.doctorMsg = "";
+        markQuestionSuccess(q);
+        render();
+        return;
+      }
+
+      playSfx("wrong");
+      markMistake(q);
+
+      // Grammar Doctor diagnosis for Level 2
+      const badUsed = userWords.find(w => q.badVerbs[w]);
+      if (badUsed) {
+        state.doctorMsg = `小心！<code>Shall we</code> 後面要接<strong>原形動詞（Base Form）</strong>！你選的「<code>${badUsed}</code>」是${q.badVerbs[badUsed]}，請改回原形動詞「<code>${q.baseVerb}</code>」喔！`;
+      } else if (userWords[0] !== "Shall" || userWords[1] !== "we") {
+        state.doctorMsg = "提出建議的問句開頭順序要是「<code>Shall we + 原形動詞 ...?</code>」，請把 <code>Shall</code> 放在第一個、<code>we</code> 放在第二個！";
+      } else if (userWords.length !== q.targetWords.length) {
+        state.doctorMsg = `字數還不完整喔！這個建議問句共有 ${q.targetWords.length} 個字（不需要用到多餘的干擾動詞）。`;
+      } else {
+        state.doctorMsg = "開頭 <code>Shall we</code> 和動詞都對了，但後面的詞語順序有點混亂，再讀一次意思調整看看！";
+      }
+      render();
+    }
+
+    /* ---------------- Level 3 Renderer & Handlers ---------------- */
+    function renderLevel3(q, headerHtml) {
+      const constraintsHtml = q.constraints.map(c => `
+        <div class="constraint-card">
+          <div class="avatar-wrap" style="width:54px;height:54px;">${getAvatarSvg(c.name)}</div>
+          <div>
+            <div class="speaker-name">${c.name} 的條件：</div>
+            <div style="font-weight:800;font-size:1rem;color:#0f172a;">"${c.textEn}"</div>
+            <div style="font-size:0.86rem;color:#64748b;font-weight:700;">${c.textZh}</div>
+          </div>
+        </div>
+      `).join("");
+
+      const actsHtml = q.activities.map(act => {
+        const isWrong = state.l3WrongActs.includes(act.id);
+        const isPicked = state.l3SelectedAct === act.id;
+        const dimmed = (state.l3Step === 2 && !isPicked) ? "dimmed" : "";
+        const cls = isPicked ? "correct" : (isWrong ? "wrong" : dimmed);
+        const disabled = (state.l3Step === 2 || isWrong) ? "disabled" : "";
+        const tagsHtml = act.tags.map(t => `<span class="info-tag">${t}</span>`).join("");
+        return `
+          <button class="act4-card ${cls}" ${disabled} onclick="handleL3Activity('${act.id}')">
+            <div class="activity-icon-box" style="width:56px;height:56px;font-size:2rem;">${act.icon}</div>
+            <div style="font-weight:900;font-size:1rem;color:#0f172a;">${act.title}</div>
+            <div class="tag-row">${tagsHtml}</div>
+            ${isPicked ? `<div style="color:#059669;font-weight:900;font-size:0.88rem;">✅ 唯一符合！</div>` : ""}
+          </button>
+        `;
+      }).join("");
+
+      let step2Html = "";
+      if (state.l3Step === 2) {
+        const sentenceHtml = q.summaryParts.map(part => {
+          if (typeof part === "string") return part;
+          const val = state.l3Blanks[part.id];
+          const isActive = !state.l3Solved && state.l3ActiveBlank === part.id;
+          let cls = "blank-slot";
+          if (state.l3Solved) cls += " slot-correct";
+          else if (isActive) cls += " active-slot";
+          else if (val) cls += " filled";
+          return `<button class="${cls}" ${state.l3Solved ? "disabled" : ""} onclick="selectL3Blank('${part.id}')">${val || "___"}</button>`;
+        }).join("");
+
+        let trayHtml = "";
+        if (!state.l3Solved && state.l3ActiveBlank) {
+          const activeObj = q.summaryParts.find(p => typeof p === "object" && p.id === state.l3ActiveBlank);
+          if (activeObj) {
+            trayHtml = `
+              <div class="blank-choices-tray">
+                <span style="font-weight:800;color:#475569;font-size:0.92rem;">👉 選擇填入黃框的詞語：</span>
+                ${activeObj.choices.map(ch => `
+                  <button class="blank-choice-chip" onclick="fillL3Blank('${activeObj.id}', '${ch}')">${ch}</button>
+                `).join("")}
+              </div>
+            `;
+          }
+        }
+
+        const allFilled = q.summaryParts.filter(p => typeof p === "object").every(p => state.l3Blanks[p.id]);
+
+        step2Html = `
+          <div class="summary-builder-box">
+            <div class="prompt-instruction" style="color:#065f46;">✍️ 第二步：點擊空格補全總結對話！</div>
+            <div class="summary-sentence">${sentenceHtml}</div>
+            ${trayHtml}
+            ${!state.l3Solved ? `
+              <div class="action-row">
+                <button class="btn btn-mint" ${!allFilled ? "disabled" : ""} onclick="checkL3Summary()">✓ 檢查總結句子</button>
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }
+
+      $stage.innerHTML = `
+        ${headerHtml}
+        <div class="constraints-grid">${constraintsHtml}</div>
+        <div class="prompt-instruction">
+          ${state.l3Step === 1 ? "🔍 第一步：選出唯一同時符合兩位朋友條件的活動！" : "✅ 太好了！已鎖定活動，現在請完成下面的總結句子："}
+        </div>
+        <div class="activities-4-grid">${actsHtml}</div>
+        ${step2Html}
+        ${renderDoctorPanel()}
+        ${state.l3Solved ? renderSuccessPanel(q) : ""}
+      `;
+    }
+
+    function handleL3Activity(actId) {
+      if (state.l3Step !== 1 || state.l3WrongActs.includes(actId)) return;
+      const q = state.queue[state.qIndex];
+      const act = q.activities.find(a => a.id === actId);
+      if (act.isCorrect) {
+        playSfx("tap");
+        state.l3SelectedAct = actId;
+        state.l3Step = 2;
+        state.doctorMsg = "";
+      } else {
+        playSfx("wrong");
+        state.l3WrongActs.push(actId);
+        state.doctorMsg = act.failReason;
+        markMistake(q);
+      }
+      render();
+    }
+
+    function selectL3Blank(blankId) {
+      if (state.l3Solved) return;
+      playSfx("tap");
+      state.l3ActiveBlank = blankId;
+      state.doctorMsg = "";
+      render();
+    }
+
+    function fillL3Blank(blankId, choice) {
+      if (state.l3Solved) return;
+      playSfx("tap");
+      state.l3Blanks[blankId] = choice;
+      state.doctorMsg = "";
+      // Auto-advance to next unfilled blank
+      const q = state.queue[state.qIndex];
+      const blankObjs = q.summaryParts.filter(p => typeof p === "object");
+      const nextEmpty = blankObjs.find(p => !state.l3Blanks[p.id]);
+      if (nextEmpty) {
+        state.l3ActiveBlank = nextEmpty.id;
+      }
+      render();
+    }
+
+    function checkL3Summary() {
+      const q = state.queue[state.qIndex];
+      const blankObjs = q.summaryParts.filter(p => typeof p === "object");
+      const firstWrong = blankObjs.find(p => state.l3Blanks[p.id] !== p.answer);
+
+      if (!firstWrong) {
+        state.l3Solved = true;
+        state.doctorMsg = "";
+        markQuestionSuccess(q);
+        render();
+        return;
+      }
+
+      playSfx("wrong");
+      markMistake(q);
+      state.l3ActiveBlank = firstWrong.id;
+      state.doctorMsg = firstWrong.wrongMsg;
+      render();
+    }
+
+    /* ---------------- Summary & Mistake Review Screen ---------------- */
+    function renderSummary() {
+      const totalPlayed = Object.keys(state.firstTryMap).length || state.queue.length;
+      const firstTryCorrect = Object.values(state.firstTryMap).filter(Boolean).length;
+      const accuracy = state.isReviewMode ? 100 : Math.round((firstTryCorrect / totalPlayed) * 100);
+
+      let stars = 1;
+      if (state.isReviewMode && state.mistakes.length === 0) stars = 3;
+      else if (accuracy >= 80) stars = 3;
+      else if (accuracy >= 50) stars = 2;
+
+      const starsHtml = [1, 2, 3].map(n => `<span class="${n <= stars ? "" : "star-dim"}">⭐</span>`).join("");
+      const hasMistakes = state.mistakes.length > 0;
+
+      let titleText = "冒險完成！Well Done!";
+      let subText = "你已經完成週末一日遊的文法挑戰！";
+      if (state.isReviewMode && !hasMistakes) {
+        titleText = "🎉 錯題特訓大成功！";
+        subText = "你已經完全掌握所有容易出錯的文法重點啦！";
+      } else if (stars === 3 && !hasMistakes) {
+        titleText = "🏆 文法滿分小達人！";
+        subText = "零失誤！你完全掌握了 Shall we / either... or / neither... nor！";
+      }
+
+      $stage.innerHTML = `
+        <div style="text-align:center;padding:12px 8px;">
+          <div class="stars-row">${starsHtml}</div>
+          <h2 style="font-size:1.85rem;margin:6px 0 8px;color:#0f172a;">${titleText}</h2>
+          <p style="font-size:1.05rem;color:#475569;margin:0 0 18px;">${subText}</p>
+
+          <div class="stats-grid">
+            <div class="stat-box">
+              <div class="stat-num">${state.score}</div>
+              <div class="stat-label">總得分</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num">${accuracy}%</div>
+              <div class="stat-label">${state.isReviewMode ? "特訓掌握率" : "首次答對率"}</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num" style="color:${hasMistakes ? "#dc2626" : "#059669"}">${state.mistakes.length}</div>
+              <div class="stat-label">待重溫錯題</div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:20px;">
+            ${hasMistakes ? `
+              <button class="btn btn-coral" style="font-size:1.12rem;padding:15px 28px;" onclick="startMistakeReview()">
+                🩺 錯題特訓 Review Mistakes (${state.mistakes.length} 題)
+              </button>
+            ` : ""}
+            <button class="btn btn-primary" onclick="startNewRun(1, false)">
+              🔄 再玩一次 Play Again
+            </button>
+            <button class="btn btn-outline" onclick="goHome()">
+              🏠 返回主頁
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function goHome() {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      state.screen = "start";
+      state.isReviewMode = false;
+      render();
+    }
+
+    /* ============================================================
+       6. Global HUD Bindings
+       ============================================================ */
+    document.getElementById("btnHome").addEventListener("click", goHome);
+
+    document.getElementById("btnAccent").addEventListener("click", () => {
+      state.accent = state.accent === "en-GB" ? "en-US" : "en-GB";
+      const btn = document.getElementById("btnAccent");
+      btn.innerHTML = `${state.accent === "en-GB" ? "🇬🇧" : "🇺🇸"} <span id="accentLabel">${state.accent}</span>`;
+      playSfx("tap");
+    });
+
+    document.getElementById("btnSfx").addEventListener("click", () => {
+      state.sfxEnabled = !state.sfxEnabled;
+      document.getElementById("btnSfx").textContent = state.sfxEnabled ? "🔊 音效開" : "🔇 靜音";
+    });
+
+    const $guideModal = document.getElementById("guideModal");
+    document.getElementById("btnGuide").addEventListener("click", () => {
+      $guideModal.classList.remove("hidden");
+    });
+    document.getElementById("btnCloseGuide").addEventListener("click", () => {
+      $guideModal.classList.add("hidden");
+    });
+    $guideModal.addEventListener("click", (e) => {
+      if (e.target === $guideModal) $guideModal.classList.add("hidden");
+    });
+
+    // Boot
+    render();
+  </script>
+</body>
+</html>
